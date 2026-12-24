@@ -117,8 +117,8 @@ bash scripts/proofgraph/build.sh
 ```
 
 The GitHub workflow regenerates the graph, tests it in a browser and uploads it as the artifact
-`internal-z-hierarchy-proof-graph`. If the repository variable `PUBLISH_PROOF_GRAPH` is `true` and
-the Pages source is GitHub Actions, it also publishes the graph from `main`.
+`internal-z-hierarchy-proof-graph`. From `main` it also publishes the graph at
+<https://zaljohar.github.io/Internal-Z-Hierarchy-NF/> (the Pages source must be GitHub Actions).
 
 ## Scope
 

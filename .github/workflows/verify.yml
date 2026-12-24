@@ -40,12 +40,12 @@ jobs:
           name: internal-z-hierarchy-proof-graph
           path: site/
       - name: Prepare Pages
-        if: github.ref == 'refs/heads/main' && vars.PUBLISH_PROOF_GRAPH == 'true' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/
   pages:
-    if: github.ref == 'refs/heads/main' && vars.PUBLISH_PROOF_GRAPH == 'true' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
