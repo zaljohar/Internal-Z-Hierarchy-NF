@@ -1,0 +1,33 @@
+import InternalZ
+-- Main theorem, semantic and syntactic
+#print axioms IZ.results
+#print axioms IZ.main
+#print axioms IZ.con_main
+#print axioms IZ.nf_interprets_hz
+#print axioms IZ.hzb_interprets_nf
+#print axioms IZ.hz_interprets_nf
+#print axioms IZ.hzb_index
+#print axioms IZ.nf_to_hz
+#print axioms IZ.hzb_to_nf
+#print axioms IZ.isNF_tier
+#print axioms IZ.isHZ_str
+#print axioms IZ.infinity
+#print axioms IZ.chain
+-- Obstruction
+#print axioms IZ.hartogs
+#print axioms IZ.no_full_schemata
+#print axioms IZ.degenerate
+-- General facts about the hierarchy
+#print axioms IZ.no_cycle
+#print axioms IZ.F_perm
+#print axioms IZ.union_inter
+#print axioms IZ.shared_empty
+#print axioms IZ.no_self_power
+#print axioms IZ.sep_tier
+-- The shift in the model
+#print axioms IZ.F_restr
+#print axioms IZ.F_set_iff
+#print axioms IZ.tiers_equinumerous
+-- Logic
+#print axioms IZ.FOL.sound
+#print axioms IZ.FOL.complete

@@ -1,0 +1,61 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify
+        run: bash scripts/verify.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dependency graph
+        run: bash scripts/proofgraph/build.sh
+      - name: Test the graph in a browser
+        working-directory: scripts/proofgraph
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+          node smoke.cjs
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: internal-z-hierarchy-verification
+          path: verification/
+      - name: Upload dependency graph
+        uses: actions/upload-artifact@v4
+        with:
+          name: internal-z-hierarchy-proof-graph
+          path: site/
+      - name: Prepare Pages
+        if: github.ref == 'refs/heads/main' && vars.PUBLISH_PROOF_GRAPH == 'true' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+  pages:
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_PROOF_GRAPH == 'true' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy dependency graph
+        id: deployment
+        uses: actions/deploy-pages@v4

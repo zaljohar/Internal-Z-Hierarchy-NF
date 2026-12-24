@@ -1,0 +1,384 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\NF}{\mathsf{NF}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\HZ}{\mathsf{H}_{\mathbb Z}}
+\newcommand{\HZb}{\mathsf{H}^{-}_{\mathbb Z}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Set}{\operatorname{Set}}
+\newcommand{\ins}{\mathrel{\in^{*}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\T}{\mathbf T}
+\newcommand{\es}{\varnothing}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+
+\title{An Internally Integer-Indexed Coherent Power Hierarchy\\ Equiconsistent with New Foundations}
+\author{Zuhair Al-Johar\thanks{University of Baghdad.}}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider a hierarchy of pairwise disjoint tiers $P(a)$, indexed by an internal set $J$ of singletons arranged as a two-sided chain $\ldots,a,\{a\},\{\{a\}\},\ldots$. Each tier $P(\{a\})$ consists of all nonempty subsets of $P(a)$ together with one urelement, which serves as the empty object of that tier. An external function $F$ carries each tier onto the next and satisfies $F(x)=F[x]$. With unrestricted Replacement such a hierarchy cannot exist, even without Foundation, by a Hartogs argument. We show that if Separation and Replacement are restricted to stratified formulas, with arbitrary parameters, then the resulting theory is consistent exactly when Quine's $\NF$ is. The two theories are in fact mutually interpretable, and the same holds for the fragment in which quantifiers are bounded by tiers and parameters are elements of the hierarchy. In the model constructed from $\NF$ every memberless object other than $\es$ is the distinguished urelement of a tier.
+\end{abstract}
+
+\section{Introduction}
+
+Quine's $\NF$ \cite{quine} is axiomatized by extensionality and comprehension for stratified formulas. Specker \cite{specker62} related it to simple type theory with typical ambiguity. One can realize the types as genuine power-set stages inside an ambient set theory, with an external function that shifts each stage onto the next and preserves membership. Stratification then describes predication between consecutive stages, and a model of $\NF$ is obtained by collapsing all stages onto one of them.
+
+Such hierarchies may be indexed by the natural numbers or by the integers. This paper concerns the integers, when the indexing is \emph{internal}: the sequence of tiers is a set of the ambient theory. Section~\ref{sec:obs} shows that this is impossible if Replacement is unrestricted, whether or not Foundation holds. We therefore restrict Separation and Replacement to stratified formulas. Our main result is the following. The theory $\HZ$ and its fragment $\HZb$, in which the schemata are restricted further to formulas about the tiers, are defined in Section~\ref{sec:theory}.
+
+\begin{theorem}\label{thm:main}
+The theories $\HZ$, $\HZb$ and $\NF$ are mutually interpretable. In particular, $\Con(\HZ)\Longleftrightarrow\Con(\HZb)\Longleftrightarrow\Con(\NF)$.
+\end{theorem}
+
+A proof of $\Con(\NF)$ has been given by Holmes and Wilshaw \cite{hw}. We use $\Con(\NF)$ only as a hypothesis. By Theorem~\ref{thm:main}, any route to $\Con(\NF)$ is also a route to $\Con(\HZ)$. This includes the approach through extensions of $\ZF$ by a membership automorphism that was studied by Boffa \cite{boffa}.
+
+The interpretation of $\NF$, which already works in $\HZb$, is the collapse mentioned above. For the converse we redefine membership in a model of $\NF$, in the manner of the permutation method (\cite{scott,henson2}; see also \cite{forster}), using a function that is not injective at the value $\es$ so that urelements appear.
+
+\section{The theory \texorpdfstring{$\HZ$}{HZ}}\label{sec:theory}
+
+The language has $\in$, $=$, constants $\es,J,P,e$, and a unary function symbol $F$. We write
+\[
+\Set(x)\;:\Longleftrightarrow\; x=\es\ \lor\ \exists y\,(y\in x),
+\]
+and call $x$ a \emph{urelement} if $\neg\Set(x)$. Ordered pairs are Kuratowski pairs, and a function is a set of ordered pairs. For $a\in J$ we write $s(a)=\{a\}$. An object is \emph{hierarchical}, written $x\in H$, if $\exists a\in J\;(x\in P(a))$.
+
+\begin{definition}\label{def:strat}
+A formula in $\in,=$ is \emph{stratified} if its variables, free and bound, can be assigned integers $\sigma$ such that $\sigma(u)=\sigma(v)$ for each subformula $u=v$, and $\sigma(v)=\sigma(u)+1$ for each subformula $u\in v$.
+\end{definition}
+
+\subsection*{Ambient axioms}
+\begin{description}
+\item[A1. Extensionality.] Sets with the same elements are equal.
+\item[A2. Empty set.] $\es$ has no elements.
+\item[A3. Pairing, Union, Power Set.] For all $x,y$ there are sets $\{x,y\}$, $\bigcup x$ and $\{z:\forall u\,(u\in z\to u\in x)\}$.
+\item[A4. Infinity.] There is a set that contains $\es$ and contains $x\cup\{x\}$ whenever it contains $x$.
+\item[A5. Stratified Separation.] For every stratified formula $\varphi(x,\vec p)$, all $\vec p$ and every $A$, there is a set $\{x\in A:\varphi(x,\vec p)\}$.
+\item[A6. Stratified Replacement.] For every stratified formula $\varphi(x,y,\vec p)$, all $\vec p$ and every $A$: if for each $x\in A$ there is at most one $y$ with $\varphi(x,y,\vec p)$, then there is a set $\{y:\exists x\in A\;\varphi(x,y,\vec p)\}$.
+\end{description}
+
+The quantifiers in A5 and A6 are unbounded, and any objects may be parameters, including $\es$, $J$, $P$ and $e$. The symbol $F$ may not occur in $\varphi$.
+
+\subsection*{Hierarchy axioms}
+\begin{description}
+\item[H1. Indices.] $J$ is a nonempty set. Each $a\in J$ is $\{b\}$ for some $b\in J$, and $a\in J$ implies $\{a\}\in J$.
+\item[H2. Integer chain.] Call $C\subseteq J$ \emph{closed} if $a\in C\leftrightarrow\{a\}\in C$ for all $a\in J$. The only closed sets are $\es$ and $J$, and $J$ is not finite.
+\item[H3. Empty objects.] $e$ is an injective function with domain $J$, and $x$ is a urelement if and only if $x=e(a)$ for some $a\in J$.
+\item[H4. Powers.] $P$ is a function with domain $J$, each $P(a)$ is a set, and for all $a\in J$ and all $x$
+\[
+x\in P(\{a\})\;\Longleftrightarrow\;\bigl(\exists y\,(y\in x)\land\forall y\,(y\in x\to y\in P(a))\bigr)\ \lor\ x=e(a).
+\]
+\item[H5. Disjointness.] If $a\ne b$ then $P(a)\cap P(b)=\es$. No tier contains $\es$ or an element of $J$.
+\item[H6. Coherent shift.] For each $a\in J$, $F$ maps $P(a)$ bijectively onto $P(\{a\})$, and for each $x\in H$
+\[
+\forall y\;\bigl(y\in F(x)\leftrightarrow\exists u\,(u\in x\land y=F(u))\bigr).
+\]
+\item[H7. Outside identity.] If $x\notin H$ then $F(x)=x$.
+\end{description}
+
+In H2, a set is \emph{finite} if every nonempty set of its subsets has a $\subseteq$-minimal element. Axioms H1 and H2 say that $J$ is a single two-sided chain of singletons with no cycle: the elements of a cycle $a,\{a\},\ldots,a$ would form a nonempty closed set, hence all of $J$, and $J$ would be finite. The theory contains no axiom of Foundation, and H1 contradicts it, since $J$ has no $\in$-minimal element.
+
+It follows from H1, H4, H5, H6 and H7 that $F$ is a permutation of the universe. By H1 the tiers $P(\{a\})$, $a\in J$, are all the tiers, so by H5 and H6 $F$ maps $H$ bijectively onto $H$, and by H7 it is the identity outside $H$.
+
+\begin{remark}\label{rem:label}
+In H4 the urelement of the tier $P(\{a\})$ is labelled by $a$. This is only a convention about labels, but it is convenient: it makes the assertion $e(a)\in P(\{a\})$ stratified, and both $e$ and $P$ will be sets in the model of Section~\ref{sec:model}.
+\end{remark}
+
+\subsection*{The tier-bounded fragment}
+
+\begin{definition}\label{def:bounded}
+A formula in $\in,=$ is \emph{tier-bounded} if each of its quantifiers has the form $\forall y\in q$ or $\exists y\in q$, where $q$ is a free variable that is to be interpreted by a tier. The theory $\HZb$ is $\HZ$ with A5 and A6 restricted to stratified tier-bounded formulas whose parameters are elements of $H$.
+\end{definition}
+
+The bounds $y\in q$ count as subformulas in the definition of stratification. Tiers are legitimate parameters in $\HZb$: by H1 and H4 every tier contains a urelement, so $P(a)$ is a nonempty subset of itself and $P(a)\in P(\{a\})$.
+
+\begin{remark}\label{rem:auto}
+If every variable of a formula, free or bound, ranges over a specified tier, the requirement that it be stratified costs nothing. Suppose $x\in P(a)$, $y\in P(b)$ and $x\in y$. Then $b=\{c\}$ for some $c\in J$ and $y\subseteq P(c)$, so $c=a$ by H5 and $b=\{a\}$. Thus an atom $x\in y$ between tiers that are not consecutive is false, and so is $x=y$ between different tiers. Replacing such atoms by a contradiction leaves an equivalent formula, which is stratified because $J$ has no cycles. So when the Separation schema of $\HZb$ is applied to a tier $A$, stratification may be dropped from its statement. This does not extend to arbitrary $A$: an element $x$ of $A$ may be a non-hierarchical set with members in several tiers, and a condition such as $\exists u\in q\,\exists v\in q'\,(u\in x\land v\in x\land u\in v)$ is then a genuine unstratified condition on $x$.
+\end{remark}
+
+\subsection*{The union and the intersection of the tiers}
+
+\begin{proposition}\label{prop:cap}
+$\HZ$ proves that the set of all tiers $\mathcal T=\{P(a):a\in J\}$, its union $H$ and its intersection $\bigcap\mathcal T$ exist. Moreover $\bigcap\mathcal T=\es$, and $H$ is not equal to its power set.
+\end{proposition}
+
+\begin{proof}
+The condition $\exists a\,(a\in J\land\langle a,y\rangle\in P)$ is stratified, with $a$ and $y$ of the same type and $J$, $P$ as parameters. So $\mathcal T$ is obtained from $\bigcup\bigcup P$ by A5, and $H=\bigcup\mathcal T$. The condition $\forall y\,(y\in\mathcal T\to x\in y)$ is stratified, so $\bigcap\mathcal T$ is obtained from $H$ by A5. It is empty by H5, since $J$ has more than one element. Finally, let $x\in P(a)$ and $y\in P(\{a\})$. Then $\{x,y\}\subseteq H$. If $\{x,y\}$ were in $H$, it would be a nonempty element of some $P(\{b\})$, so $x,y\in P(b)$, contradicting H5.
+\end{proof}
+
+\begin{remark}\label{rem:shared}
+The distinct empty objects matter here. Suppose that instead all tiers shared the empty set and $P(\{a\})$ were the full power set of $P(a)$ for every $a\in J$. Let $K$ be the intersection of the tiers. Since every index is a singleton of an index,
+\[
+x\in K\iff\forall a\in J\;(x\subseteq P(a))\iff x\subseteq K,
+\]
+so $K$ would equal its own power set. With unrestricted Separation this is refuted by Cantor's argument, applied to $\{x\in K:x\notin x\}$. With stratified Separation that argument is not available, and in $\NF$ the universe is such a set. In $\HZ$ the equivalence fails at the empty object, since no $e(a)$ lies in every tier.
+\end{remark}
+
+\section{Why the schemata must be restricted}\label{sec:obs}
+
+\begin{theorem}\label{thm:hartogs}
+The axioms H1 and H4, together with the assertion that the objects $e(a)$ have no elements, are inconsistent with the axioms of $\ZF$ without Foundation, modified to allow urelements, if Separation and Replacement are unrestricted.
+\end{theorem}
+
+\begin{proof}
+For a set $X$ let $h(X)$ be its Hartogs number, that is, the set of all von Neumann ordinals that inject into $X$. It is an ordinal and does not inject into $X$; neither fact needs Foundation or Choice. We claim that for $a\in J$
+\begin{equation}\label{eq:hartogs}
+h(P(a))<h\bigl(P(s^3(a))\bigr).
+\end{equation}
+Let $0<\alpha<h(P(a))$. For a well-ordering $R$ of a subset $Y\subseteq P(a)$ of order type $\alpha$, let $c_R$ be the set of the initial segments $\{y'\in Y:y'\mathrel{R}y\text{ or }y'=y\}$, $y\in Y$. This set determines $R$. The segments are nonempty subsets of $P(a)$, so they belong to $P(s(a))$, and $c_R\in P(s^2(a))$. Let $K_\alpha$ be the set of all such $c_R$. It is a nonempty subset of $P(s^2(a))$, so $K_\alpha\in P(s^3(a))$. Put $K_0=e(s^2(a))\in P(s^3(a))$. The map $\alpha\mapsto K_\alpha$ is injective, so $h(P(a))$ injects into $P(s^3(a))$, which gives \eqref{eq:hartogs}.
+
+By Replacement $\{h(P(a)):a\in J\}$ is a nonempty set of ordinals. Let $h(P(a_0))$ be its least element. By H1 there is $c\in J$ with $a_0=s^3(c)$, and \eqref{eq:hartogs} gives $h(P(c))<h(P(a_0))$, a contradiction.
+\end{proof}
+
+The assertion that the objects $e(a)$ have no elements, which is part of H3, cannot be omitted. If $J$ is as in H1, then H4 is satisfied by the functions $P(a)=e(a)=\{a\}$, because $\{a\}$ is the only nonempty subset of $\{a\}$. In the proof the assertion is used to make $K_0$ different from the other $K_\alpha$.
+
+The proof does not mention $F$. Its use of Replacement is not available in $\HZ$. The function $P$ may be a parameter there, but the condition that $\alpha$ is a von Neumann ordinal is not stratified. If one uses isomorphism classes of well-orderings instead, the map $\alpha\mapsto K_\alpha$ relates objects of different types. After Proposition~\ref{prop:F} we return to how the argument fails in the model.
+
+\section{Interpreting \texorpdfstring{$\NF$}{NF} in the hierarchy}\label{sec:nf}
+
+Work in the fragment $\HZb$, fix $a\in J$, and let $X=P(a)$. For $x,y\in X$ define
+\[
+x\mathrel{E}y\;:\Longleftrightarrow\;x\in F(y).
+\]
+
+\begin{lemma}\label{lem:shift}
+Let $b\in J$, $x\in P(b)$ and $y\in P(\{b\})$. Then $x\in y\leftrightarrow F(x)\in F(y)$. Consequently, for each concrete $i\ge 0$ and all $x,y\in X$, $x\mathrel Ey\leftrightarrow F^i(x)\in F^{i+1}(y)$.
+\end{lemma}
+
+\begin{proof}
+By H5 and H6, $F$ is injective on $H$. If $x\in y$ then $F(x)\in F(y)$ by H6. If $F(x)\in F(y)$ then $F(x)=F(u)$ for some $u\in y$. Since $u\in P(b)\subseteq H$, we get $u=x$. The second statement follows by applying the first $i$ times to $x\in F(y)$.
+\end{proof}
+
+\begin{theorem}\label{thm:interp}
+$(X,E)$ satisfies $\NF$.
+\end{theorem}
+
+\begin{proof}
+\emph{Extensionality.} Let $x,y\in X$ have the same $E$-members. The objects $F(x),F(y)$ lie in $P(\{a\})$, so all their members lie in $P(a)=X$, and hence they have the same members. If they are nonempty, they are sets and are equal by A1. If they are empty, both are $e(a)$ by H4. In either case $x=y$, since $F$ is injective on $X$.
+
+\emph{Comprehension.} Let $\varphi(x,\vec p)$ be a formula in $E,=$ with a stratification $\sigma$ with nonnegative values, and let $k=\sigma(x)$. We may assume that $\vec p$ has a type assigned to each entry, splitting a parameter into several variables if necessary. Form $\varphi^*$ from $\varphi$ by replacing $u\mathrel Ev$ by $u\in v$ and bounding each quantifier on a variable $u$ by the tier $P(s^{\sigma(u)}(a))$. Since $F^{i}$ is a bijection from $X$ onto $P(s^{i}(a))$, Lemma~\ref{lem:shift} gives, by induction on $\varphi$,
+\begin{equation}\label{eq:transfer}
+(X,E)\models\varphi(x,\vec p)\;\Longleftrightarrow\;\varphi^*\bigl(F^{k}(x),\overrightarrow{F^{\sigma(p)}(p)}\bigr).
+\end{equation}
+The formula $\varphi^*$ is stratified and tier-bounded, its parameters are elements of $H$, and it does not contain $F$. By the Separation schema of $\HZb$ there is a set
+\[
+A=\bigl\{z\in P(s^{k}(a)):\varphi^*\bigl(z,\overrightarrow{F^{\sigma(p)}(p)}\bigr)\bigr\}.
+\]
+Let $v=A$ if $A\neq\es$ and $v=e(s^{k}(a))$ otherwise. Then $v\in P(s^{k+1}(a))$ by H4, and $v$ has the same members as $A$. Let $w\in X$ be such that $F^{k+1}(w)=v$. For $x\in X$, Lemma~\ref{lem:shift} and \eqref{eq:transfer} give
+\[
+x\mathrel Ew\iff F^{k}(x)\in v\iff F^{k}(x)\in A\iff(X,E)\models\varphi(x,\vec p).\qedhere
+\]
+\end{proof}
+
+The proof uses only A1, Separation and the axioms H1 and H3--H6. Separation is applied only to sets $A$ that are tiers.
+
+\section{A model of \texorpdfstring{$\HZ$}{HZ} from \texorpdfstring{$\NF$}{NF}}\label{sec:model}
+
+We work in $\NF$ and define a new membership relation on the universe $V$.
+
+\subsection{Preliminaries}
+
+By Specker \cite{specker53}, $\NF$ proves the axiom of infinity, so Quine's type-level ordered pair is available: in $\langle x,y\rangle$ the pair and both its coordinates have the same type. In this section $\langle x,y\rangle$ always denotes this pair. We call a function \emph{type-level} if it is given by a stratified condition in which argument and value have the same type; such a function is a set. The Cantor--Schr\"oder--Bernstein theorem holds for sets and injections that are sets.
+
+Let $\Z$ be the set of integers of $\NF$. The operation $\T$ is defined on natural numbers by $\T|A|=|\{\{x\}:x\in A\}|$ and extended to $\Z$ by $\T(-n)=-\T n$. It is well known (\cite{rosser,henson1,forster}) that $\T$ is a bijection from $\Z$ onto $\Z$, that it preserves $0$, $1$, addition and order, and that the relation $y=\T z$ is stratified with $y$ one type higher than $z$. In general $\T$ is not a set. Put
+\[
+S(z)=\T z+1 .
+\]
+Then $S$ is an order-preserving bijection of $\Z$, and $y=S(z)$ is stratified with $y$ one type higher than $z$.
+
+\begin{lemma}\label{lem:S}
+\begin{enumerate}
+\item $S$ has no fixed point.
+\item If a set $C\subseteq\Z$ satisfies $z\in C\leftrightarrow S(z)\in C$ for all $z\in\Z$, then $C=\es$ or $C=\Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $z=2w$ then $\T z=2\,\T w$, and if $z=2w+1$ then $\T z=2\,\T w+1$. So $\T$ preserves parity, and $\T z+1$ and $z$ have different parity.
+
+(2) The complement of $C$ satisfies the same hypothesis, so we may assume $0\in C$. Suppose first that some positive integer is not in $C$, and let $m$ be the least one. It exists because $C$ is a set. Since $C$ is closed in both directions, $S(m)$ and $S^{-1}(m)$ are not in $C$. Now $S(m)=\T m+1>0$, so $S(m)\ge m$. Also $S^{-1}(m)=\T^{-1}(m-1)\ge0$, and it is not $0$ because $0\in C$. Hence $S^{-1}(m)\ge m$, that is, $m\ge S(m)$. So $S(m)=m$, contradicting (1).
+
+Suppose instead that some negative integer is not in $C$, and let $m$ be the greatest one. Then $S(m)=\T m+1\le0$ and $S(m)\ne0$, so $S(m)\le m$. Also $S^{-1}(m)=\T^{-1}(m-1)<0$, so $S^{-1}(m)\le m$, that is, $m\le S(m)$. Again $S(m)=m$, a contradiction.
+\end{proof}
+
+\subsection{The new membership}
+
+For $x\in V$ and $z\in\Z$ let
+\[
+t(x,z)=\langle\langle x,z\rangle,0\rangle,\qquad b(z)=\langle z,1\rangle .
+\]
+These functions are type-level and injective, with disjoint ranges. Let $D$ be the union of their ranges. Define $g$ on $D$ by
+\begin{equation}\label{eq:g}
+g(t(x,z))=\{t(u,S^{-1}(z)):u\in x\},\qquad g(b(z))=\{b(S^{-1}(z))\}.
+\end{equation}
+
+\begin{lemma}\label{lem:g}
+The function $g$ is type-level. It extends to a type-level function $g:V\to V$ that is onto $V$ and is injective except at the value $\es$. The objects $v$ with $g(v)=\es$ are exactly the $t(\es,z)$, $z\in\Z$, and one further object $\mathsf o\notin D$.
+\end{lemma}
+
+\begin{proof}
+Let $v=t(x,z)$ have type $k$. Then $x$ and $z$ have type $k$. The elements $u\in x$ have type $k-1$, and so does $S^{-1}(z)$. So $t(u,S^{-1}(z))$ has type $k-1$ and $g(v)$ has type $k$. The case $v=b(z)$ is similar.
+
+On $D$, $g(v)=\es$ holds only for $v=t(\es,z)$. If $x\ne\es$, then $g(t(x,z))$ determines $S^{-1}(z)$ and $x$, and it contains no $b(z')$. So $g\rest D$ is injective except at the value $\es$.
+
+Let $R=g[D]$. Every element of $R$ is a subset of $D$. The type-level map $x\mapsto\langle x,2\rangle$ injects $V$ into $V\setminus D$. The type-level map
+\[
+x\longmapsto\{\langle y,0\rangle:y\in x\}\cup\{\langle0,2\rangle\}
+\]
+injects $V$ into $V\setminus R$, since $\langle0,2\rangle\notin D$. By the Cantor--Schr\"oder--Bernstein theorem there is a set bijection $f$ from $V\setminus D$ onto $(V\setminus R)\cup\{\es\}$. Extend $g$ by $f$ and let $\mathsf o=f^{-1}(\es)$. Since $\es\in R$, the extended function has the stated properties.
+\end{proof}
+
+Define
+\[
+u\ins v\;:\Longleftrightarrow\;u\in g(v),
+\]
+and let $\mathcal M=(V,\ins)$ with $\es^{\mathcal M}=\mathsf o$. A set $Y$ is the \emph{$\ins$-extension} of $v$ if $g(v)=Y$. By Lemma~\ref{lem:g} every set $Y$ is the $\ins$-extension of some $v$, which is unique if $Y\neq\es$. We let $\langle Y\rangle^*$ be this $v$, with $\langle\es\rangle^*=\mathsf o$.
+
+\begin{proposition}\label{prop:comp}
+In $\mathcal M$ extensionality holds for sets, the urelements are exactly the objects $t(\es,z)$, and for every stratified formula $\varphi$ in $\in,=$ and arbitrary parameters there is a set $\{x:\varphi(x)\}$.
+\end{proposition}
+
+\begin{proof}
+The first two statements follow from Lemma~\ref{lem:g}. For the third, replace each $u\in v$ in $\varphi$ by $u\in g(v)$. Since $g$ is a set and is type-level, this gives a stratified formula of $\NF$ with the additional parameter $g$. (A parameter that occurs with several types is replaced by several variables, which are then given the same value.) Let $Y$ be the set it defines. Then $\langle Y\rangle^*$ is as required.
+\end{proof}
+
+\begin{corollary}\label{cor:ambient}
+$\mathcal M$ satisfies A1--A6.
+\end{corollary}
+
+\begin{proof}
+A1 and A2 are clear. The conditions $z=x\lor z=y$, $\exists y\,(z\in y\land y\in x)$ and $\forall u\,(u\in z\to u\in x)$ are stratified, which gives A3. For A4, the universal set of $\mathcal M$ contains $\es$ and is closed under $x\mapsto x\cup\{x\}$, which is total by A3. If $\varphi$ is stratified then so are $x\in A\land\varphi$ and $\exists x\,(x\in A\land\varphi)$, with $A$ a parameter, which gives A5 and A6.
+\end{proof}
+
+\subsection{The hierarchy}
+
+\begin{lemma}\label{lem:sing}
+In $\mathcal M$, $\{b(z)\}=b(S(z))$. The set $J=\langle\{b(z):z\in\Z\}\rangle^*$ satisfies H1 and H2.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:g}, $g(b(S(z)))=\{b(z)\}$, which proves the first statement. H1 follows, since each $b(z)$ is the $\mathcal M$-singleton of $b(S^{-1}(z))$. If $C$ is a closed set of $\mathcal M$ with $C\subseteq J$, then $C'=\{z\in\Z:b(z)\ins C\}$ is a set of $\NF$ that satisfies the hypothesis of Lemma~\ref{lem:S}(2), so $C$ is $\es$ or $J$. Finally, a nonempty finite linearly ordered set has a greatest element, as one sees by taking a minimal element among its nonempty final segments. The order $\{(b(y),b(z)):y\le z\}$ on $J$ is a set of $\mathcal M$ and has no greatest element, so $J$ is not finite in $\mathcal M$.
+\end{proof}
+
+For $z\in\Z$ let
+\[
+\tau(z)=\bigl\langle\{t(x,S^{-1}(z)):x\in V\}\bigr\rangle^* .
+\]
+In $\mathcal M$, let $P$ and $e$ be the functions with domain $J$ and
+\[
+P(b(z))=\tau(z),\qquad e(b(z))=t(\es,z).
+\]
+These functions are sets of $\mathcal M$. If $z$ has type $k$, then $S^{-1}(z)$ and $x$ have type $k-1$, so $\tau(z)$ has type $k$, as does $b(z)$. The objects $t(\es,z)$ and $b(z)$ also have the same type. So the conditions ``$p$ is the $\mathcal M$-Kuratowski pair of $b(z)$ and $\tau(z)$'' and ``$p$ is the $\mathcal M$-Kuratowski pair of $b(z)$ and $t(\es,z)$'' are stratified, and the sets of all such $p$ exist.
+
+By Lemma~\ref{lem:sing}, for $a=b(z)$ we have
+\begin{equation}\label{eq:tier}
+P(\{a\})=\tau(S(z)),\quad\text{whose elements in $\mathcal M$ are the objects } t(x,z),\ x\in V .
+\end{equation}
+
+\begin{proposition}
+$\mathcal M$ satisfies H3--H5.
+\end{proposition}
+
+\begin{proof}
+H3 holds by Proposition~\ref{prop:comp}. For H4, let $a=b(z)$. The elements of $P(a)$ are the objects $t(u,S^{-1}(z))$. If $x\neq\es$, then $g(t(x,z))$ is a nonempty set of such objects, and $t(\es,z)=e(a)$. Conversely, let $v$ be nonempty in $\mathcal M$ with all its $\ins$-members in $P(a)$. Let $x=\{u:t(u,S^{-1}(z))\in g(v)\}$, which is a nonempty set. Then $g(v)=g(t(x,z))$, so $v=t(x,z)$ by Lemma~\ref{lem:g}. With \eqref{eq:tier} this gives H4. H5 holds because $t$ is injective, no $b(z)$ is a value of $t$, and $\mathsf o\notin D$.
+\end{proof}
+
+\subsection{The coherent shift}
+
+Define
+\[
+F(t(x,z))=t(x,S(z)),\qquad F(v)=v\ \text{ if $v$ is not a value of $t$.}
+\]
+This is a definable operation on the universe of $\NF$, but it need not be a set.
+
+\begin{proposition}
+$(\mathcal M,F)$ satisfies H6 and H7, and $F$ is a permutation of the universe.
+\end{proposition}
+
+\begin{proof}
+$F$ is a permutation because $S$ is a bijection of $\Z$, and H7 is immediate. By \eqref{eq:tier}, $F$ maps the elements $t(x,z)$ of $P(b(S(z)))$ bijectively onto the elements $t(x,S(z))$ of $P(b(S^2(z)))$, and $b(S^2(z))$ is the $\mathcal M$-singleton of $b(S(z))$. Since every index is of the form $b(S(z))$, this gives the first part of H6. The $\ins$-members of $t(x,z)$ are the $t(u,S^{-1}(z))$ with $u\in x$. Their images under $F$ are the $t(u,z)$ with $u\in x$, which are exactly the $\ins$-members of $t(x,S(z))=F(t(x,z))$.
+\end{proof}
+
+Together with Corollary~\ref{cor:ambient} and Lemma~\ref{lem:sing} this shows that $(\mathcal M,F)$ is a model of $\HZ$. The model is definable, using the parameter $f$ of Lemma~\ref{lem:g}. Such an $f$ can be defined without parameters, because the proof of the Cantor--Schr\"oder--Bernstein theorem constructs it from the two given injections. So $\NF$ interprets $\HZ$. Conversely, Theorem~\ref{thm:interp} interprets $\NF$ in $\HZb$, and hence in $\HZ$, with the index $a\in J$ as a parameter that may be chosen arbitrarily. This proves Theorem~\ref{thm:main}.
+
+\section{Formal verification}\label{sec:lean}
+
+All theorems and propositions of this paper, and the assertions of Remarks~\ref{rem:auto} and~\ref{rem:shared}, have been formalized in Lean~4 without additional libraries. The proofs depend only on Lean's standard axioms (propositional extensionality, quotient soundness and choice).
+
+\begin{enumerate}
+\item \emph{Theorem~\ref{thm:main}.} $\NF$, $\HZ$ and $\HZb$ are given as explicit sets of first-order formulas, together with a system of natural deduction. Soundness and completeness of this system are proved in the same development. The formal theorem states that if one of the three theories is consistent, then so are the others. Mutual interpretability is proved in the following form. There is a translation of the language of $\HZ$ into that of $\NF$, without parameters, which takes every theorem of $\HZ$ to a theorem of $\NF$. Conversely, let $\psi$ be a theorem of $\NF$. Then $\HZb$ proves, for every $a\in J$ and all values in $P(a)$ of the free variables of $\psi$, the formula obtained from $\psi$ by bounding the quantifiers by $P(a)$ and replacing $x\in y$ by $x\in F(y)$.
+\item \emph{Theorem~\ref{thm:hartogs}} is proved for Separation and Replacement for all formulas in $\in,=$ with parameters, without using Infinity.
+\item \emph{Proposition~\ref{prop:F}(2)} is stated with $\T n=n$ for all natural numbers $n$, which is equivalent because $\T(-n)=-\T n$.
+\end{enumerate}
+
+The formal proofs differ from the text in the following respects.
+\begin{enumerate}
+\item Infinity is not quoted but proved in $\NF$, as follows. Suppose $V$ is finite, let $v=|V|$, and let $\lambda$ be the integer part of the logarithm to base two. Since $V$ is its own power set, $\lambda(v)=\T v$. By induction there is a unique set $Q$ of numbers $k\le v$ that contains $0$ and satisfies $k\in Q\leftrightarrow\lambda(k)\notin Q$ for $0<k\le v$. Since $\lambda$ commutes with $\T$, uniqueness gives $k\in Q\leftrightarrow\T k\in Q$. Hence $v\in Q\leftrightarrow\T v\notin Q\leftrightarrow v\notin Q$, a contradiction.
+\item Kuratowski pairs are used instead of Quine's. This is possible because $g$ need only be type-level as a function of $v$, not of the components of $v$.
+\item The function $g$ is given explicitly, without the Cantor--Schr\"oder--Bernstein theorem. On $D$ it is defined by \eqref{eq:g}. It sends the sets $g(t(x,z))$, $x\ne\es$, and $g(b(z))$ back to $t(x,z)$ and $b(z)$. For auxiliary objects $r(z,n)$, with $n$ a natural number, it satisfies $g(r(z,0))=t(\es,z)$ and $g(r(z,n+1))=r(z,n)$. It is the identity elsewhere, and $\mathsf o=\es$.
+\item In Theorem~\ref{thm:hartogs}, $h(X)$ is replaced by the set of the ordinals $\alpha$ such that $\alpha+1$ injects into $X$, and $K_\alpha$ is defined from the injections of $\alpha+1$. The case $\alpha=0$ then needs no separate treatment, and $e(s^2(a))$ serves as the image of the last element.
+\item That $F$ is a permutation of the universe is proved from the axioms, not only for the model $\mathcal M$.
+\end{enumerate}
+
+\section{Remarks}
+
+\begin{proposition}\label{prop:F}
+In the model $\mathcal M$:
+\begin{enumerate}
+\item for each index $a$, the restriction $F\rest P(a)$ is a set;
+\item $F$ is a set if and only if $\T z=z$ for all $z\in\Z$, that is, if and only if Rosser's Axiom of Counting holds in the given model of $\NF$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) With $w\in\Z$ fixed, the condition ``$p$ is the $\mathcal M$-pair of $t(x,w)$ and $t(x,S(w))$ for some $x$'' is stratified, with $w$ and $S(w)$ as parameters.
+
+(2) If $\T$ is the identity on $\Z$, then $F(t(x,z))=t(x,z+1)$, which is a type-level definition. Conversely, let $F$ be a set of $\mathcal M$. Then $\{z\in\Z:F(t(\es,z))=t(\es,z+1)\}$ is a set of $\NF$, and it equals $\{z:\T z=z\}$. It contains $0$, and it is closed under successor and predecessor because $\T(z\pm1)=\T z\pm1$. So it is $\Z$.
+\end{proof}
+
+So $\HZ$ does not require that $F$ fail to be a set. It requires only that the symbol $F$ not occur in the schemata. This does not conflict with Cantor's theorem. The set $\{x\in P(a):x\notin F(x)\}$, which would show that $P(a)$ cannot be mapped onto its nonempty subsets and one more object, is not given by a stratified condition.
+
+The argument of Theorem~\ref{thm:hartogs} fails in $\mathcal M$ for a similar reason. All tiers of $\mathcal M$ are equinumerous there, by the maps $t(x,z)\mapsto t(x,z')$ with $z,z'$ fixed. So no measure of cardinality can decrease along the chain, although each tier contains all nonempty subsets of the previous one. The coding $\alpha\mapsto K_\alpha$ in the proof of \eqref{eq:hartogs} raises types and is not given by a set of $\mathcal M$.
+
+\begin{remark}
+The model has a universal set. $\HZ$ does not assert that one exists, and we leave open whether $\HZ$ has a model without a universal set, or one in which the pure sets satisfy substantially more of $\ZF$. The passage from $\HZb$ to $\HZ$, which removes the bounds on the quantifiers and the restriction on the parameters, does not increase the consistency strength, by Theorem~\ref{thm:main}. What cannot be removed from the schemata of $\HZ$ is stratification, by Theorem~\ref{thm:hartogs}.
+\end{remark}
+
+\begin{remark}
+In terms of predication, the objects of $P(\{a\})$ are the predicates of the objects of $P(a)$, and $e(a)$ is the empty predicate. The shift $F$ identifies the subjects at each tier with the predicates at the next, and $x\mathrel Ey$ says that the predicate $F(y)$ applies to $x$. By \eqref{eq:transfer}, the stratified formulas of the collapsed world $(X,E)$ are those that can be read back as statements about membership between tiers.
+\end{remark}
+
+\section*{Declaration on the use of AI}
+The theory studied here, its hierarchy of disjoint tiers with distinct empty objects, the coherent external shift, the choice of indices and the restriction of the schemata were proposed by the author, who developed the surrounding ideas in conversations with ChatGPT (OpenAI). The precise formulation of the axioms, the model of Section~\ref{sec:model}, the proofs and the text of this paper were drafted by Claude (Anthropic) at the author's request. The Hartogs obstruction of Section~\ref{sec:obs} arose in the conversations with ChatGPT and was reworked by Claude. Claude also wrote the Lean formalization described in Section~\ref{sec:lean}, whose proofs are checked by the Lean kernel. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{boffa} M. Boffa, ZFJ and the consistency problem for NF, \emph{Jahrbuch der Kurt-G\"odel-Gesellschaft} (1988), 102--106.
+\bibitem{forster} T. E. Forster, \emph{Set Theory with a Universal Set}, 2nd ed., Oxford Logic Guides 31, Oxford University Press, 1995.
+\bibitem{henson1} C. W. Henson, Type-raising operations on cardinal and ordinal numbers in Quine's ``New Foundations'', \emph{J. Symbolic Logic} \textbf{38} (1973), 59--68.
+\bibitem{henson2} C. W. Henson, Permutation methods applied to Quine's ``New Foundations'', \emph{J. Symbolic Logic} \textbf{38} (1973), 69--76.
+\bibitem{hw} M. R. Holmes and S. Wilshaw, NF is consistent, arXiv:1503.01406.
+\bibitem{quine} W. V. Quine, New foundations for mathematical logic, \emph{Amer. Math. Monthly} \textbf{44} (1937), 70--80.
+\bibitem{rosser} J. B. Rosser, \emph{Logic for Mathematicians}, McGraw-Hill, 1953.
+\bibitem{scott} D. Scott, Quine's individuals, in: \emph{Logic, Methodology and Philosophy of Science} (E. Nagel, P. Suppes, A. Tarski, eds.), Stanford University Press, 1962, 111--115.
+\bibitem{specker53} E. P. Specker, The axiom of choice in Quine's New Foundations for Mathematical Logic, \emph{Proc. Nat. Acad. Sci. U.S.A.} \textbf{39} (1953), 972--975.
+\bibitem{specker62} E. P. Specker, Typical ambiguity, in: \emph{Logic, Methodology and Philosophy of Science} (E. Nagel, P. Suppes, A. Tarski, eds.), Stanford University Press, 1962, 116--124.
+\end{thebibliography}
+
+\end{document}

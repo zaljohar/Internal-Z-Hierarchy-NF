@@ -1,0 +1,23 @@
+digraph proof {
+graph [ranksep=0.48,nodesep=0.26,pad=0.3,bgcolor="#fafbf9"];
+node [style="filled,rounded",shape=box,fontname="Arial",fontsize=10,fontcolor="#142c3a",color="#a2b5be",fillcolor="#e5edf4",margin="0.16,0.12"];
+edge [color="#738695",arrowsize=0.65,fontname="Arial",fontsize=9];
+graph [labelloc=t,label="One shortest path from the results to each axiom",fontname="Georgia",fontsize=15,fontcolor="#143d38"];
+"Classical.choice" [label="Classical.choice",tooltip="Classical.choice",fillcolor="#e9e3fa",URL="index.html#deps/Classical.choice"];
+"Classical.propDecidable" [label="Classical.propDecidable",tooltip="Classical.propDecidable",fillcolor="#e5edf4",URL="index.html#deps/Classical.propDecidable"];
+"IZ.Def.ex" [label="IZ.Def.ex",tooltip="IZ.Def.ex",fillcolor="#d6f4e7",URL="index.html#deps/IZ.Def.ex"];
+"IZ.FF" [label="IZ.FF",tooltip="IZ.FF",fillcolor="#e5edf4",URL="index.html#deps/IZ.FF"];
+"IZ.F_set_iff" [label="F is a set iff Counting",tooltip="IZ.F_set_iff",fillcolor="#d6f4e7",URL="index.html#deps/IZ.F_set_iff"];
+"IZ.results" [label="Results of the paper",tooltip="IZ.results",fillcolor="#d6f4e7",URL="index.html#deps/IZ.results"];
+"Quot.sound" [label="Quot.sound",tooltip="Quot.sound",fillcolor="#e9e3fa",URL="index.html#deps/Quot.sound"];
+"funext" [label="funext",tooltip="funext",fillcolor="#d6f4e7",URL="index.html#deps/funext"];
+"propext" [label="propext",tooltip="propext",fillcolor="#e9e3fa",URL="index.html#deps/propext"];
+"Classical.propDecidable" -> "Classical.choice" [style=solid];
+"IZ.Def.ex" -> "funext" [style=solid];
+"IZ.FF" -> "Classical.propDecidable" [style=solid];
+"IZ.F_set_iff" -> "IZ.Def.ex" [style=solid];
+"IZ.F_set_iff" -> "propext" [style=solid];
+"IZ.results" -> "IZ.FF" [style=solid];
+"IZ.results" -> "IZ.F_set_iff" [style=solid];
+"funext" -> "Quot.sound" [style=solid];
+}

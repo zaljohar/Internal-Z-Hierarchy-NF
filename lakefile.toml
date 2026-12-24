@@ -1,0 +1,7 @@
+name = "InternalZHierarchy"
+version = "0.1.0"
+defaultTargets = ["InternalZ"]
+
+[[lean_lib]]
+name = "InternalZ"
+leanOptions = { linter.unusedSectionVars = false, linter.unusedVariables = false }

@@ -1,0 +1,763 @@
+{
+  "root": "IZ.results",
+  "project": 1858,
+  "theorems": 1241,
+  "total": 5389,
+  "edges": 86855,
+  "reachable": 4810,
+  "reachableTheorems": 859,
+  "statement": "Con(NF) ⇔ Con(H_ℤ) ⇔ Con(H⁻_ℤ), with the further results of the paper",
+  "conclusionLabel": "Results of the paper",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proofLabels": {
+    "IZ.con_main": "Equiconsistency, syntactic",
+    "IZ.main": "Equiconsistency, for models",
+    "IZ.nf_interprets_hz": "NF interprets H_ℤ",
+    "IZ.hzb_interprets_nf": "H⁻_ℤ interprets NF",
+    "IZ.hartogs": "Hartogs obstruction",
+    "IZ.F_perm": "F is a permutation",
+    "IZ.union_inter": "Union and intersection",
+    "IZ.sep_tier": "Automatic stratification",
+    "IZ.F_set_iff": "F is a set iff Counting",
+    "IZ.isHZ_str": "Model of H_ℤ from NF",
+    "IZ.isNF_tier": "Each tier is a model of NF",
+    "IZ.infinity": "NF proves Infinity",
+    "IZ.chain": "The chain is connected",
+    "IZ.noFix": "T(m) + 1 ≠ m",
+    "IZ.no_cycle": "The chain has no cycle",
+    "IZ.translate": "Translation to the tiers",
+    "IZ.g_inj": "g is injective off ∅",
+    "IZ.sat_def": "Stratified satisfaction",
+    "IZ.uniform_model": "Uniform definability",
+    "IZ.FOL.complete": "Completeness theorem",
+    "IZ.FOL.model_ex": "Model existence",
+    "IZ.FOL.sound": "Soundness"
+  },
+  "statuses": {
+    "definition": 617,
+    "verified": 1241
+  },
+  "targets": [
+    "IZ.results",
+    "IZ.main",
+    "IZ.con_main",
+    "IZ.nf_interprets_hz",
+    "IZ.hzb_interprets_nf",
+    "IZ.hz_interprets_nf",
+    "IZ.hzb_index",
+    "IZ.nf_to_hz",
+    "IZ.hzb_to_nf",
+    "IZ.isNF_tier",
+    "IZ.isHZ_str",
+    "IZ.infinity",
+    "IZ.chain",
+    "IZ.hartogs",
+    "IZ.no_full_schemata",
+    "IZ.degenerate",
+    "IZ.no_cycle",
+    "IZ.F_perm",
+    "IZ.union_inter",
+    "IZ.shared_empty",
+    "IZ.no_self_power",
+    "IZ.sep_tier",
+    "IZ.F_restr",
+    "IZ.F_set_iff",
+    "IZ.tiers_equinumerous",
+    "IZ.FOL.sound",
+    "IZ.FOL.complete"
+  ],
+  "milestones": [
+    "IZ.con_main",
+    "IZ.main",
+    "IZ.nf_interprets_hz",
+    "IZ.hzb_interprets_nf",
+    "IZ.hartogs",
+    "IZ.F_perm",
+    "IZ.union_inter",
+    "IZ.sep_tier",
+    "IZ.F_set_iff",
+    "IZ.isHZ_str",
+    "IZ.isNF_tier",
+    "IZ.infinity",
+    "IZ.chain",
+    "IZ.noFix",
+    "IZ.no_cycle",
+    "IZ.translate",
+    "IZ.g_inj",
+    "IZ.sat_def",
+    "IZ.uniform_model",
+    "IZ.FOL.complete",
+    "IZ.FOL.model_ex",
+    "IZ.FOL.sound"
+  ],
+  "repo": "",
+  "sha": "",
+  "lean": "v4.37.1",
+  "overview": [
+    [
+      "IZ.results",
+      "IZ.F_set_iff",
+      true
+    ],
+    [
+      "IZ.results",
+      "IZ.con_main",
+      true
+    ],
+    [
+      "IZ.results",
+      "IZ.hartogs",
+      true
+    ],
+    [
+      "IZ.results",
+      "IZ.hzb_interprets_nf",
+      true
+    ],
+    [
+      "IZ.results",
+      "IZ.nf_interprets_hz",
+      true
+    ],
+    [
+      "IZ.con_main",
+      "IZ.FOL.model_ex",
+      false
+    ],
+    [
+      "IZ.con_main",
+      "IZ.main",
+      true
+    ],
+    [
+      "IZ.nf_interprets_hz",
+      "IZ.FOL.complete",
+      true
+    ],
+    [
+      "IZ.nf_interprets_hz",
+      "IZ.isHZ_str",
+      false
+    ],
+    [
+      "IZ.hzb_interprets_nf",
+      "IZ.FOL.complete",
+      true
+    ],
+    [
+      "IZ.hzb_interprets_nf",
+      "IZ.isNF_tier",
+      true
+    ],
+    [
+      "IZ.F_set_iff",
+      "IZ.infinity",
+      false
+    ],
+    [
+      "IZ.main",
+      "IZ.isHZ_str",
+      false
+    ],
+    [
+      "IZ.main",
+      "IZ.isNF_tier",
+      false
+    ],
+    [
+      "IZ.isHZ_str",
+      "IZ.chain",
+      false
+    ],
+    [
+      "IZ.chain",
+      "IZ.infinity",
+      false
+    ],
+    [
+      "IZ.FOL.complete",
+      "IZ.FOL.model_ex",
+      true
+    ]
+  ],
+  "foundations": [
+    [
+      "Classical.propDecidable",
+      "Classical.choice"
+    ],
+    [
+      "IZ.Def.ex",
+      "funext"
+    ],
+    [
+      "IZ.FF",
+      "Classical.propDecidable"
+    ],
+    [
+      "IZ.F_set_iff",
+      "IZ.Def.ex"
+    ],
+    [
+      "IZ.F_set_iff",
+      "propext"
+    ],
+    [
+      "IZ.results",
+      "IZ.FF"
+    ],
+    [
+      "IZ.results",
+      "IZ.F_set_iff"
+    ],
+    [
+      "funext",
+      "Quot.sound"
+    ]
+  ],
+  "modules": {
+    "info": {
+      "InternalZ.Cardinals": {
+        "doc": "The type-raising operation `T` on natural numbers, doubling, and order. Nothing here assumes that the universe is infinite.",
+        "lines": 241,
+        "theorems": 57,
+        "declarations": 64,
+        "uses": [
+          "InternalZ.Def",
+          "InternalZ.Sets",
+          "InternalZ.Terms"
+        ],
+        "usedBy": [
+          "InternalZ.Chain",
+          "InternalZ.Infinity",
+          "InternalZ.Interpretability",
+          "InternalZ.Model",
+          "InternalZ.Shift"
+        ]
+      },
+      "InternalZ.Chain": {
+        "doc": "The integers of a model of `NF`, the type-raising bijection `S z = T z + 1`, and the fact that no proper nonempty set of integers is closed under `S` in both directions.",
+        "lines": 218,
+        "theorems": 29,
+        "declarations": 33,
+        "uses": [
+          "InternalZ.Cardinals",
+          "InternalZ.Def",
+          "InternalZ.Infinity",
+          "InternalZ.Sets",
+          "InternalZ.Terms"
+        ],
+        "usedBy": [
+          "InternalZ.Interpretability",
+          "InternalZ.Membership",
+          "InternalZ.Model",
+          "InternalZ.Shift"
+        ]
+      },
+      "InternalZ.Def": {
+        "doc": "A shallow calculus of stratified definability. `Def E Γ p` says that the predicate `p` on environments of types `Γ` is given by a stratified formula with parameters. Parameters may be used at any type.",
+        "lines": 236,
+        "theorems": 68,
+        "declarations": 91,
+        "uses": [
+          "InternalZ.Syntax"
+        ],
+        "usedBy": [
+          "InternalZ.Cardinals",
+          "InternalZ.Chain",
+          "InternalZ.Hartogs",
+          "InternalZ.Infinity",
+          "InternalZ.Interpretability",
+          "InternalZ.Membership",
+          "InternalZ.Model",
+          "InternalZ.Sets",
+          "InternalZ.Shift",
+          "InternalZ.Terms",
+          "InternalZ.Tiers",
+          "InternalZ.Uniform"
+        ]
+      },
+      "InternalZ.Hartogs": {
+        "doc": "With unrestricted Separation and Replacement the axioms H1 and H4 are inconsistent, provided that the values of `e` have no elements. The argument compares the Hartogs numbers of the tiers along the chain.",
+        "lines": 425,
+        "theorems": 43,
+        "declarations": 71,
+        "uses": [
+          "InternalZ.Def",
+          "InternalZ.Pairs",
+          "InternalZ.Syntax",
+          "InternalZ.Theory",
+          "InternalZ.Uniform"
+        ],
+        "usedBy": [
+          "InternalZ.Results"
+        ]
+      },
+      "InternalZ.Infinity": {
+        "doc": "`NF` proves that the universe is infinite. Suppose `V` is finite and let `v = |V|`. Let `λ` be the integer logarithm to base two. Since `V = pow V`, `λ v = |usc V| = T v`. There is a set `Q` of numbers such that `k ∈ Q ↔ λ k ∉ Q` for `k ≠ 0`, and it is unique, hence invariant under `T`. So `v ∈ Q ↔ T v ∉ Q ↔ v ∉ Q`.",
+        "lines": 326,
+        "theorems": 56,
+        "declarations": 62,
+        "uses": [
+          "InternalZ.Cardinals",
+          "InternalZ.Def",
+          "InternalZ.Sets",
+          "InternalZ.Terms"
+        ],
+        "usedBy": [
+          "InternalZ.Chain",
+          "InternalZ.Main"
+        ]
+      },
+      "InternalZ.Interpretability": {
+        "doc": "Mutual interpretability of `NF` with `H_Z` and `H_Z^-`, as statements about provability.",
+        "lines": 390,
+        "theorems": 116,
+        "declarations": 176,
+        "uses": [
+          "InternalZ.Cardinals",
+          "InternalZ.Chain",
+          "InternalZ.Def",
+          "InternalZ.Interpretation",
+          "InternalZ.Logic",
+          "InternalZ.Membership",
+          "InternalZ.Model",
+          "InternalZ.Pairs",
+          "InternalZ.Sets",
+          "InternalZ.Syntax",
+          "InternalZ.Terms",
+          "InternalZ.Theories",
+          "InternalZ.Theory",
+          "InternalZ.Uniform"
+        ],
+        "usedBy": [
+          "InternalZ.Results"
+        ]
+      },
+      "InternalZ.Interpretation": {
+        "doc": "Every tier of a model of the fragment `H_Z^-` carries a model of `NF`, with membership `x E y ↔ x ∈ F(y)`.",
+        "lines": 248,
+        "theorems": 29,
+        "declarations": 43,
+        "uses": [
+          "InternalZ.Syntax",
+          "InternalZ.Theory"
+        ],
+        "usedBy": [
+          "InternalZ.Interpretability",
+          "InternalZ.Main",
+          "InternalZ.Theories",
+          "InternalZ.Tiers"
+        ]
+      },
+      "InternalZ.Logic": {
+        "doc": "First-order logic with a binary relation symbol `∈`, equality, constants and unary function symbols: natural deduction, soundness, and Gödel's completeness theorem for countable languages. Variables are de Bruijn indices.",
+        "lines": 606,
+        "theorems": 175,
+        "declarations": 342,
+        "uses": [],
+        "usedBy": [
+          "InternalZ.Interpretability",
+          "InternalZ.Results",
+          "InternalZ.Theories"
+        ]
+      },
+      "InternalZ.Main": {
+        "doc": "The main theorem: `H_Z`, its tier-bounded fragment `H_Z^-`, and `NF` are equiconsistent.",
+        "lines": 34,
+        "theorems": 4,
+        "declarations": 7,
+        "uses": [
+          "InternalZ.Infinity",
+          "InternalZ.Interpretation",
+          "InternalZ.Model",
+          "InternalZ.Sets",
+          "InternalZ.Syntax",
+          "InternalZ.Terms",
+          "InternalZ.Theory"
+        ],
+        "usedBy": [
+          "InternalZ.Theories"
+        ]
+      },
+      "InternalZ.Membership": {
+        "doc": "The new membership. A type-level relation `Gr v s` (\"`g v = s`\") is defined on a model of `NF`; it is total, functional, onto, and injective except at the value `∅`.",
+        "lines": 351,
+        "theorems": 54,
+        "declarations": 66,
+        "uses": [
+          "InternalZ.Chain",
+          "InternalZ.Def",
+          "InternalZ.Sets",
+          "InternalZ.Terms"
+        ],
+        "usedBy": [
+          "InternalZ.Interpretability",
+          "InternalZ.Model",
+          "InternalZ.Shift"
+        ]
+      },
+      "InternalZ.Model": {
+        "doc": "Every model of `NF` carries a model of `H_Z` on the same universe.",
+        "lines": 417,
+        "theorems": 36,
+        "declarations": 48,
+        "uses": [
+          "InternalZ.Cardinals",
+          "InternalZ.Chain",
+          "InternalZ.Def",
+          "InternalZ.Membership",
+          "InternalZ.Sets",
+          "InternalZ.Syntax",
+          "InternalZ.Terms",
+          "InternalZ.Theory"
+        ],
+        "usedBy": [
+          "InternalZ.Interpretability",
+          "InternalZ.Main",
+          "InternalZ.Results",
+          "InternalZ.Shift"
+        ]
+      },
+      "InternalZ.Pairs": {
+        "doc": "Kuratowski pairs in structures with Extensionality and Pairing.",
+        "lines": 77,
+        "theorems": 9,
+        "declarations": 15,
+        "uses": [
+          "InternalZ.Theory"
+        ],
+        "usedBy": [
+          "InternalZ.Hartogs",
+          "InternalZ.Interpretability",
+          "InternalZ.Tiers"
+        ]
+      },
+      "InternalZ.Results": {
+        "doc": "The results of the paper, collected in one statement.",
+        "lines": 39,
+        "theorems": 1,
+        "declarations": 1,
+        "uses": [
+          "InternalZ.Hartogs",
+          "InternalZ.Interpretability",
+          "InternalZ.Logic",
+          "InternalZ.Model",
+          "InternalZ.Shift",
+          "InternalZ.Syntax",
+          "InternalZ.Terms",
+          "InternalZ.Theories",
+          "InternalZ.Theory",
+          "InternalZ.Tiers"
+        ],
+        "usedBy": []
+      },
+      "InternalZ.Sets": {
+        "doc": "Elementary sets in a model of `NF`: Boolean operations, singleton images, power sets, Kuratowski pairs, Frege's natural numbers and their basic arithmetic. Infinity is not used.",
+        "lines": 227,
+        "theorems": 65,
+        "declarations": 78,
+        "uses": [
+          "InternalZ.Def",
+          "InternalZ.Terms"
+        ],
+        "usedBy": [
+          "InternalZ.Cardinals",
+          "InternalZ.Chain",
+          "InternalZ.Infinity",
+          "InternalZ.Interpretability",
+          "InternalZ.Main",
+          "InternalZ.Membership",
+          "InternalZ.Model",
+          "InternalZ.Shift"
+        ]
+      },
+      "InternalZ.Shift": {
+        "doc": "The shift `F` in the model built from `NF`: its restriction to each tier is a set, and `F` itself is a set if and only if Rosser's Axiom of Counting holds.",
+        "lines": 108,
+        "theorems": 4,
+        "declarations": 6,
+        "uses": [
+          "InternalZ.Cardinals",
+          "InternalZ.Chain",
+          "InternalZ.Def",
+          "InternalZ.Membership",
+          "InternalZ.Model",
+          "InternalZ.Sets",
+          "InternalZ.Terms",
+          "InternalZ.Theory"
+        ],
+        "usedBy": [
+          "InternalZ.Results"
+        ]
+      },
+      "InternalZ.Syntax": {
+        "doc": "Formulas in `∈, =`, satisfaction, stratification, and models of `NF`.",
+        "lines": 124,
+        "theorems": 90,
+        "declarations": 146,
+        "uses": [],
+        "usedBy": [
+          "InternalZ.Def",
+          "InternalZ.Hartogs",
+          "InternalZ.Interpretability",
+          "InternalZ.Interpretation",
+          "InternalZ.Main",
+          "InternalZ.Model",
+          "InternalZ.Results",
+          "InternalZ.Terms",
+          "InternalZ.Theories",
+          "InternalZ.Theory",
+          "InternalZ.Tiers",
+          "InternalZ.Uniform"
+        ]
+      },
+      "InternalZ.Terms": {
+        "doc": "Definable functions, set abstraction, and the tactic `strat` that checks stratification.",
+        "lines": 185,
+        "theorems": 49,
+        "declarations": 65,
+        "uses": [
+          "InternalZ.Def",
+          "InternalZ.Syntax"
+        ],
+        "usedBy": [
+          "InternalZ.Cardinals",
+          "InternalZ.Chain",
+          "InternalZ.Infinity",
+          "InternalZ.Interpretability",
+          "InternalZ.Main",
+          "InternalZ.Membership",
+          "InternalZ.Model",
+          "InternalZ.Results",
+          "InternalZ.Sets",
+          "InternalZ.Shift"
+        ]
+      },
+      "InternalZ.Theories": {
+        "doc": "`NF`, `H_Z` and `H_Z^-` as explicit first-order theories, and the syntactic form of the main theorem: `Con(NF) ↔ Con(H_Z) ↔ Con(H_Z^-)`.",
+        "lines": 463,
+        "theorems": 182,
+        "declarations": 282,
+        "uses": [
+          "InternalZ.Interpretation",
+          "InternalZ.Logic",
+          "InternalZ.Main",
+          "InternalZ.Syntax",
+          "InternalZ.Theory"
+        ],
+        "usedBy": [
+          "InternalZ.Interpretability",
+          "InternalZ.Results"
+        ]
+      },
+      "InternalZ.Theory": {
+        "doc": "The theory `H_Z` (internally integer-indexed coherent power hierarchy) and its tier-bounded fragment `H_Z^-`, as classes of structures.",
+        "lines": 129,
+        "theorems": 33,
+        "declarations": 88,
+        "uses": [
+          "InternalZ.Syntax"
+        ],
+        "usedBy": [
+          "InternalZ.Hartogs",
+          "InternalZ.Interpretability",
+          "InternalZ.Interpretation",
+          "InternalZ.Main",
+          "InternalZ.Model",
+          "InternalZ.Pairs",
+          "InternalZ.Results",
+          "InternalZ.Shift",
+          "InternalZ.Theories",
+          "InternalZ.Tiers"
+        ]
+      },
+      "InternalZ.Tiers": {
+        "doc": "General facts about models of the hierarchy axioms: the chain has no cycles, `F` is a permutation of the universe, the union and the intersection of the tiers, and automatic stratification of tier-bounded conditions on a tier.",
+        "lines": 428,
+        "theorems": 74,
+        "declarations": 103,
+        "uses": [
+          "InternalZ.Def",
+          "InternalZ.Interpretation",
+          "InternalZ.Pairs",
+          "InternalZ.Syntax",
+          "InternalZ.Theory"
+        ],
+        "usedBy": [
+          "InternalZ.Results"
+        ]
+      },
+      "InternalZ.Uniform": {
+        "doc": "First-order definability without stratification. `Un E par Γ p` says that one formula defines `p` in all structures `(U i, E i)` of a family. If `par` holds, parameters are allowed. The entries of the context `Γ` are irrelevant here.",
+        "lines": 232,
+        "theorems": 67,
+        "declarations": 71,
+        "uses": [
+          "InternalZ.Def",
+          "InternalZ.Syntax"
+        ],
+        "usedBy": [
+          "InternalZ.Hartogs",
+          "InternalZ.Interpretability"
+        ]
+      }
+    },
+    "edges": [
+      [
+        "InternalZ.Cardinals",
+        "InternalZ.Sets",
+        275
+      ],
+      [
+        "InternalZ.Chain",
+        "InternalZ.Infinity",
+        8
+      ],
+      [
+        "InternalZ.Def",
+        "InternalZ.Syntax",
+        42
+      ],
+      [
+        "InternalZ.Hartogs",
+        "InternalZ.Pairs",
+        8
+      ],
+      [
+        "InternalZ.Hartogs",
+        "InternalZ.Uniform",
+        130
+      ],
+      [
+        "InternalZ.Infinity",
+        "InternalZ.Cardinals",
+        64
+      ],
+      [
+        "InternalZ.Interpretability",
+        "InternalZ.Pairs",
+        4
+      ],
+      [
+        "InternalZ.Interpretability",
+        "InternalZ.Theories",
+        300
+      ],
+      [
+        "InternalZ.Interpretability",
+        "InternalZ.Uniform",
+        145
+      ],
+      [
+        "InternalZ.Interpretation",
+        "InternalZ.Theory",
+        174
+      ],
+      [
+        "InternalZ.Main",
+        "InternalZ.Interpretation",
+        5
+      ],
+      [
+        "InternalZ.Main",
+        "InternalZ.Model",
+        2
+      ],
+      [
+        "InternalZ.Membership",
+        "InternalZ.Chain",
+        43
+      ],
+      [
+        "InternalZ.Model",
+        "InternalZ.Membership",
+        88
+      ],
+      [
+        "InternalZ.Model",
+        "InternalZ.Theory",
+        77
+      ],
+      [
+        "InternalZ.Pairs",
+        "InternalZ.Theory",
+        65
+      ],
+      [
+        "InternalZ.Results",
+        "InternalZ.Hartogs",
+        3
+      ],
+      [
+        "InternalZ.Results",
+        "InternalZ.Interpretability",
+        5
+      ],
+      [
+        "InternalZ.Results",
+        "InternalZ.Shift",
+        2
+      ],
+      [
+        "InternalZ.Results",
+        "InternalZ.Tiers",
+        3
+      ],
+      [
+        "InternalZ.Sets",
+        "InternalZ.Terms",
+        319
+      ],
+      [
+        "InternalZ.Shift",
+        "InternalZ.Model",
+        30
+      ],
+      [
+        "InternalZ.Terms",
+        "InternalZ.Def",
+        59
+      ],
+      [
+        "InternalZ.Theories",
+        "InternalZ.Logic",
+        811
+      ],
+      [
+        "InternalZ.Theories",
+        "InternalZ.Main",
+        1
+      ],
+      [
+        "InternalZ.Theory",
+        "InternalZ.Syntax",
+        70
+      ],
+      [
+        "InternalZ.Tiers",
+        "InternalZ.Def",
+        35
+      ],
+      [
+        "InternalZ.Tiers",
+        "InternalZ.Interpretation",
+        8
+      ],
+      [
+        "InternalZ.Tiers",
+        "InternalZ.Pairs",
+        18
+      ],
+      [
+        "InternalZ.Uniform",
+        "InternalZ.Def",
+        71
+      ]
+    ]
+  },
+  "graphSha256": "4e083e9d18cd4c69f7b542f21e7a9bbc3becd699ceb02e40bf446e74d956241c"
+}
