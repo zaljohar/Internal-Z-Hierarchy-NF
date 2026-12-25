@@ -35,3 +35,6 @@
 'IZ.Dir.boffa_to_hza' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IZ.Dir.zf_boffa' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IZ.Dir.zf_to_hza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.Dir.Sh.not_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.Dir.Sh.inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.Dir.sh_to_hza' depends on axioms: [propext, Classical.choice, Quot.sound]

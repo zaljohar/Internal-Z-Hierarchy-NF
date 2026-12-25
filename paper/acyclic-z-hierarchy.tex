@@ -41,7 +41,7 @@
 \maketitle
 
 \begin{abstract}
-We present a set theory with an internal two-sided sequence of pairwise disjoint tiers $P(a)$, indexed by a chain $J$ of singletons $\ldots,a,\{a\},\{\{a\}\},\ldots$ without a least index. The tier $P(\{a\})$ consists of the nonempty subsets of $P(a)$ and of one urelement $e(a)$, and an external function $F$ carries each tier onto the next with $F(x)=F[x]$. The membership of the hierarchy is the membership of the theory, and every object is $\in$-acyclic: no $y$ belongs to every transitive set that includes $y$. Separation and Replacement hold for stratified formulas with arbitrary parameters. We prove that this theory is consistent if a stratified form of Boffa's set theory is, namely set theory without Foundation, with stratified Separation and Replacement, with all objects acyclic, and with an automorphism $j$ of the universe and a set $X$ such that $j(X)$ is equinumerous to the power set of $X$. The model is constructed directly from $\in$ and $j$. We also show that the starting theory is satisfied by every model of $\ZF$ with an automorphism $j$ and a cardinal $\kappa$ such that $j(\kappa)=2^{\kappa}$. All results have been verified in Lean.
+We present a set theory with an internal two-sided sequence of pairwise disjoint tiers $P(a)$, indexed by a chain $J$ of singletons $\ldots,a,\{a\},\{\{a\}\},\ldots$ without a least index. The tier $P(\{a\})$ consists of the nonempty subsets of $P(a)$ and of one urelement $e(a)$, and an external function $F$ carries each tier onto the next with $F(x)=F[x]$. The membership of the hierarchy is the membership of the theory, and every object is $\in$-acyclic: no $y$ belongs to every transitive set that includes $y$. Separation and Replacement hold for stratified formulas with arbitrary parameters. We prove that this theory is consistent if a stratified form of Boffa's set theory is, namely set theory without Foundation, with stratified Separation and Replacement, with all objects acyclic, and with an automorphism $j$ of the universe and a set $X$ such that $j(X)$ is equinumerous to the power set of $X$. The model is constructed directly from $\in$ and $j$. The infinity of $X$ need not be assumed: it follows from the other axioms. We also show that the starting theory is satisfied by every model of $\ZF$ with an automorphism $j$ and a cardinal $\kappa$ such that $j(\kappa)=2^{\kappa}$. All results have been verified in Lean.
 \end{abstract}
 
 \section{Introduction}
@@ -66,11 +66,15 @@ If $\SB$ has a model, then $\HA$ has a model.
 Let $(M,\in,j)$ be a model of $\BZF$. Then $(M,\in,j)$, with all objects regarded as sets, is a model of $\SB$.
 \end{theorem}
 
+\begin{theorem}\label{thm:inf}
+The clause of $\SB$ that asserts that the set $X$ of the shift is infinite can be omitted: it follows from the other axioms that some set $X$ satisfies the whole of axiom B6.
+\end{theorem}
+
 \begin{corollary}
 $\Con(\BZF)\Longrightarrow\Con(\SB)\Longrightarrow\Con(\HA)$.
 \end{corollary}
 
-Theorem~\ref{thm:main} is proved in Sections~\ref{sec:prelim}--\ref{sec:hier} and Theorem~\ref{thm:source} in Section~\ref{sec:source}. We assume the consistency of $\BZF$ only as a hypothesis; see Remark~\ref{rem:zff} for its relation to the consistency of $\ZF$.
+Theorem~\ref{thm:main} is proved in Sections~\ref{sec:prelim}--\ref{sec:hier}, Theorem~\ref{thm:source} in Section~\ref{sec:source}, and Theorem~\ref{thm:inf} in Section~\ref{sec:inf}. We assume the consistency of $\BZF$ only as a hypothesis; see Remark~\ref{rem:zff} for its relation to the consistency of $\ZF$.
 
 The proof of Theorem~\ref{thm:main} uses only the membership and the automorphism of the given model. It takes from \cite{asc} Boffa's shift, the recoding of membership by a definable map, induction inside the model, and the use, for each object $x$, of a transitive set that includes $x$ without having it as a member. It differs in that there is no base tier, and in that $F$ is obtained directly from the shift and not from a saturated model.
 
@@ -392,6 +396,71 @@ But $|j(a)|=|\Pw(a)|$, so $j(n)=n+1$. This is impossible, because $j$ preserves 
 
 So B6 holds, and Theorem~\ref{thm:source} is proved.\qed
 
+\section{Infinity follows from the shift}\label{sec:inf}
+
+Lemma~\ref{lem:fin} uses the sets $V_n$ and recursion on $\omega$, which are not available in $\SB$. We now prove Theorem~\ref{thm:inf} by an argument in which all conditions are type-level. The idea is again parity. For a finite set, the parity of the number of times that the logarithm can be taken is preserved by $j$ and by $A\mapsto\Po(A)$, and it is changed by the passage from $\Po(A)$ to $\Pw(A)$.
+
+Fix a model of $\SB$ without the second sentence of B6. Call a set $A$ \emph{finite} if every nonempty set of subsets of $A$ has a $\subseteq$-minimal member. We write $|A|\le|B|$ if there is a set-coded injection of $A$ into $B$, and $|A|=|B|$ if $|A|\le|B|$ and $|B|\le|A|$.
+
+\begin{lemma}\label{lem:sizes}
+Let $A$ be finite.
+\begin{enumerate}
+\item Every nonempty set of subsets of $A$ has a maximal member, and subsets of $A$ are finite.
+\item $|A|\le|B|$ or $|B|\le|A|$, for every set $B$.
+\item Every set-coded injection of $A$ into itself is onto.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Take complements in $A$. (2) Otherwise let $Y\subseteq A$ be minimal with $|Y|\not\leq|B|$, and let $a\in Y$. There is an injection of $Y\setminus\{a\}$ into $B$. It is not onto, since $|B|\not\le|A|$. So it extends to $Y$, a contradiction. (3) Suppose that the injection $f$ misses $c$. Let $Y\subseteq A$ be minimal with $|A|\le|Y|$, by the injection $g$. Then $g\circ f$ maps $A$ into $Y\setminus\{g(c)\}$, a contradiction.
+\end{proof}
+
+We write $2^{|Y|}\le|Z|$ if there are a set-coded relation $R$ and a set $D\subseteq Z$ such that for every $s\subseteq Y$ there is exactly one $z\in D$ with $s=\{y\in Y:z\mathrel Ry\}$. This condition is stratified, with $Y$ and $Z$ of the same type. It is monotone: if $|Y'|\le|Y|$ and $|Z|\le|Z'|$, then $2^{|Y|}\leq|Z|$ implies $2^{|Y'|}\le|Z'|$. By Cantor's argument, $2^{|Y|}\le|Z|$ implies $|Z|\not\le|Y|$. Indeed, if $f$ is an injection of $Z$ into $Y$, consider $s=\{f(z):\neg\,z\mathrel Rf(z)\}$. This condition is stratified, since $z$ and $f(z)$ have the same type.
+
+Let $Z$ be finite. We call $Y$ a \emph{logarithm} of $Z$ if $2^{|Y|}\le|Z|$, and $|Y'|\le|Y|$ for all $Y'\subseteq Z$ with $2^{|Y'|}\le|Z|$.
+
+\begin{lemma}\label{lem:log}
+\begin{enumerate}
+\item Every nonempty finite set $Z$ has a logarithm $Y\subseteq Z$, and $|Z|\not\le|Y|$.
+\item If $Y_1,Y_2$ are finite logarithms of $Z_1,Z_2$ and $|Z_1|=|Z_2|$, then $|Y_1|=|Y_2|$.
+\item If $\Pw(X)$ and $\Po(X)$ are finite, then $\Po(X)$ is a logarithm of $\Pw(X)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) We have $2^{|\es|}\le|Z|$. Let $Y\subseteq Z$ be maximal with $2^{|Y|}\le|Z|$. Suppose that $Y'\subseteq Z$, $2^{|Y'|}\le|Z|$ and $|Y'|\not\le|Y|$. Then an injection of $Y$ into $Y'$ is not onto. Since $|Z|\not\le|Y|$, there is $a\in Z\setminus Y$. So $|Y\cup\{a\}|\le|Y'|$ and $2^{|Y\cup\{a\}|}\le|Z|$, a contradiction.
+
+(2) By Lemma~\ref{lem:sizes}(2) and Cantor's argument, $|Y_1|\le|Z_1|\le|Z_2|$. The image of $Y_1$ in $Z_2$ shows that $|Y_1|\le|Y_2|$. The converse is symmetric.
+
+(3) The relation $\{x\}\subseteq s$ between $s\in\Pw(X)$ and $\{x\}\in\Po(X)$ shows that $2^{|\Po(X)|}\le|\Pw(X)|$. Suppose that $Y'\subseteq\Pw(X)$, $2^{|Y'|}\le|\Pw(X)|$ by $R'$ and $D'$, and $|Y'|\not\le|\Po(X)|$. Then there is an injection $f$ of $\Po(X)$ into $Y'$ that is not onto. Map $s\in\Pw(X)$ to the element of $D'$ that codes $f[\Po(s)]$ by $R'$. This is an injection of $\Pw(X)$ into itself that misses the element that codes $Y'$, against Lemma~\ref{lem:sizes}(3).
+\end{proof}
+
+A \emph{parity} for a finite set $A$ is a set $K$ of nonempty sets such that for all nonempty $Z\subseteq A$ and all logarithms $Y\subseteq Z$ of $Z$
+\[
+Z\in K\iff Y\notin K .
+\]
+
+\begin{lemma}\label{lem:parity}
+\begin{enumerate}
+\item If $K_1,K_2$ are parities for finite sets $A_1,A_2$, and $Y_i\subseteq A_i$ with $|Y_1|=|Y_2|$, then $Y_1\in K_1\leftrightarrow Y_2\in K_2$.
+\item Every finite set has a parity.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Otherwise take a minimal $Y_1\subseteq A_1$ for which some $Y_2$ is a counterexample. Then $Y_1$ and $Y_2$ are nonempty. Let $L_i\subseteq Y_i$ be a logarithm of $Y_i$. Then $|L_1|=|L_2|$ and $L_1\ne Y_1$, so $L_1\in K_1\leftrightarrow L_2\in K_2$, and the claim follows for $Y_1,Y_2$.
+
+(2) Otherwise let $A$ be a minimal finite set without a parity. All proper subsets of $A$ have parities, and by (1) they agree with each other. Let $K$ contain the nonempty proper subsets $Y$ of $A$ that belong to the parities for $Y$, and also $A$ if a logarithm $L\subseteq A$ of $A$ does not belong to the parities for $L$. Then $K$ is a parity for $A$, by (1) and Lemma~\ref{lem:log}.
+\end{proof}
+
+\begin{lemma}\label{lem:nofin}
+If $X$ has a shift, then $X$, $\Po(X)$ and $\Pw(X)$ are not all finite.
+\end{lemma}
+\begin{proof}
+Suppose that they are finite. By Lemma~\ref{lem:parity} we may call a finite set $A$ \emph{odd} if it belongs to a parity for $A$, equivalently to all of them. Sets of the same size are odd or not odd together. All notions above are preserved by $j$, so $X$ is odd iff $j(X)$ is odd. They are also preserved by $A\mapsto\Po(A)$, with a relation $R$ replaced by $\{\langle\{x\},\{y\}\rangle:x\mathrel Ry\}$, so $X$ is odd iff $\Po(X)$ is odd. By the shift, $|j(X)|=|\Pw(X)|$. So $\Pw(X)$ is odd iff $\Po(X)$ is odd. But $\Po(X)$ is a logarithm of $\Pw(X)$, and so $\Pw(X)$ is odd iff $\Po(X)$ is not odd.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inf}]
+Let $X$ have a shift. By Lemma~\ref{lem:lift}, $\Po(X)$ and $\Pw(X)$ have a shift. By Lemma~\ref{lem:nofin} there is a set $Q$ that has a shift and is not finite. Then $\Pw(\Pw(Q))$ has a shift. For a finite $Y\subseteq Q$ let $\sigma(Y)=\{W\subseteq Q:|W|=|Y|\}$. Map $\sigma(Y)$ to $\sigma(Y\cup\{a\})$, where $Y$ is finite and $a\in Q\setminus Y$, and map every other element of $\Pw(\Pw(Q))$ to itself. Such an $a$ exists because $Q$ is not finite, and $Y\cup\{a\}$ is finite. The size of $Y\cup\{a\}$ depends only on that of $Y$, and conversely. So the map is well defined and one-to-one. It is given by a type-level condition, so it is set-coded, and it misses $\sigma(\es)$.
+\end{proof}
+
 \section{Remarks}
 
 \begin{remark}
@@ -416,7 +485,7 @@ By a theorem proved in \cite{shift}, also with a formal proof in Lean, $\Con(\ZF
 \[
 \Con(\ZF)\Longrightarrow\Con(\BZF)\Longrightarrow\Con(\SB)\Longrightarrow\Con(\HA).
 \]
-The first implication is not used in our proofs. The two formal developments have not been linked, and the statements have been compared by reading.
+The first implication is not used in our proofs. The two formal developments have been linked, so that the statement that $\Con(\ZF)$ implies the existence of a model of $\HA$ is checked as one theorem; see Section~\ref{sec:lean}.
 \end{remark}
 
 \begin{remark}
@@ -428,12 +497,12 @@ The schemata of $\HA$ cannot be extended to all formulas, by the argument mentio
 \end{remark}
 
 \begin{remark}
-We do not know whether the second part of B6, that $X$ is infinite, follows from the other axioms of $\SB$. The proof of Lemma~\ref{lem:fin} uses recursion on $\omega$ for functions that raise types.
+By Theorem~\ref{thm:inf} the second sentence of B6 could be omitted from $\SB$. We have kept it because the construction in Sections~\ref{sec:prelim}--\ref{sec:hier} uses it directly. The proof in Section~\ref{sec:inf} uses neither B4 nor Replacement.
 \end{remark}
 
 \section{Formal verification}\label{sec:lean}
 
-Theorems~\ref{thm:main} and~\ref{thm:source} and Proposition~\ref{prop:nf} have been formalized in Lean~4, without additional libraries. The development is available at \cite{repo}, on the branch \texttt{boffa-stratified}. The proofs depend only on Lean's standard axioms (propositional extensionality, quotient soundness and choice). They have been replayed in a fresh Lean kernel. The proofs of Theorems~\ref{thm:main} and~\ref{thm:source} have also been checked by the independent checker nanoda.
+Theorems~\ref{thm:main}, \ref{thm:source} and~\ref{thm:inf} and Proposition~\ref{prop:nf} have been formalized in Lean~4, without additional libraries. The development is available at \cite{repo}, on the branch \texttt{boffa-stratified}. The proofs depend only on Lean's standard axioms (propositional extensionality, quotient soundness and choice). They have been replayed in a fresh Lean kernel. The proofs of Theorems~\ref{thm:main}, \ref{thm:source} and~\ref{thm:inf} have also been checked by the independent checker nanoda.
 
 \begin{center}
 \begin{tabular}{ll}
@@ -448,11 +517,16 @@ Lemma~\ref{lem:mover} & \texttt{Dir.Bas.mover}\\
 Proposition~\ref{prop:schemata} & \texttt{Dir.Bas.sepU}, \texttt{Dir.Bas.repU}\\
 Lemma~\ref{lem:trans} & \texttt{Dir.Fr.trans\_D}, \texttt{Dir.Fr.acyc}\\
 Lemma~\ref{lem:fin} & \texttt{Dir.not\_fin}\\
+Theorem~\ref{thm:inf} & \texttt{Dir.Sh.inf}\\
+Lemma~\ref{lem:parity} & \texttt{Dir.Gd.agree}, \texttt{Dir.Gd.ex}\\
+Lemma~\ref{lem:nofin} & \texttt{Dir.Sh.not\_fin}\\
 Proposition~\ref{prop:nf} & \texttt{isNF\_tier}, \texttt{hza\_to\_nf}
 \end{tabular}
 \end{center}
 
 All names are in the namespace \texttt{IZ}. The results are formalized for the existence of models. The formal proof of Lemma~\ref{lem:fin} compares the sets by injections in place of cardinals, and argues by cases instead of showing $j(n)=n+1$ directly. The Scott cardinals in the formal version of $\BZF$ allow any relation in place of the comparison of ranks, as in \cite{asc}. The axioms of $\BZF$ are restated in this development; it is not formally linked to that of \cite{asc}.
+
+The directory \texttt{link} contains a separate project that imports this development and that of \cite{shift}, with the library Mathlib, on which the latter depends. There \texttt{Link.isBoffaZF} proves that the models of $\ZF$ with a shifting automorphism obtained in \cite{shift} are models of $\BZF$ as stated here, and \texttt{Link.hza\_of\_conZF} proves that $\Con(\ZF)$, the statement that no contradiction is derivable from $\ZF$, implies that $\HA$ has a model.
 
 \section*{Declaration on the use of AI}
 The hierarchy and its axioms, the requirement that all sets be acyclic, and the choice of the starting theory were proposed by the author, who developed the surrounding ideas in conversations with ChatGPT (OpenAI). The construction of the model, the proofs, the Lean formalization and the text of this paper were drafted by Claude (Anthropic) at the author's request. The formal proofs are checked by the Lean kernel. The author takes responsibility for the content.

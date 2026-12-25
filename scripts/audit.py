@@ -5,7 +5,7 @@ root = Path(__file__).resolve().parents[1]
 log = (root / "verification/axioms.log").read_text()
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 names = re.findall(r"^#print axioms (.+)$", (root / "Audit.lean").read_text(), re.M)
-assert {"IZ.main", "IZ.Dir.boffa_to_hza", "IZ.Dir.zf_to_hza"} <= set(names)
+assert {"IZ.main", "IZ.Dir.boffa_to_hza", "IZ.Dir.zf_to_hza", "IZ.Dir.Sh.inf"} <= set(names)
 for n in names:
     m = re.search(r"'" + re.escape(n) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log)
     assert m, "missing audit " + n

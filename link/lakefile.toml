@@ -1,0 +1,18 @@
+name = "Link"
+version = "0.1.0"
+defaultTargets = ["Link"]
+
+# HANSON-PROOF, branch lean-4.36-paranoid: Con(ZF) implies the consistency of ZF with the shift.
+[[require]]
+name = "BoffaLean"
+git = "https://github.com/zaljohar/HANSON-PROOF.git"
+rev = "16da2f2cc821b6ba4396272d7e87bd7c9d83852e"
+
+# The sources of this repository, compiled here with the Lean version of HANSON-PROOF.
+[[lean_lib]]
+name = "InternalZ"
+srcDir = ".."
+leanOptions = { linter.unusedSectionVars = false, linter.unusedVariables = false }
+
+[[lean_lib]]
+name = "Link"

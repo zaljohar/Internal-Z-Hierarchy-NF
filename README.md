@@ -28,6 +28,11 @@ j(κ) = 2^κ. In [InternalZ/Direct/Source.lean](InternalZ/Direct/Source.lean):
 | `IZ.Dir.zf_boffa` | Every model of the theory of version 3 is a model of the starting theory, with the same ∈ and the same j |
 | `IZ.Dir.zf_to_hza` | Every model of the theory of version 3 yields a model of the ℤ-sequence theory |
 
+By a theorem of [HANSON-PROOF](https://github.com/zaljohar/HANSON-PROOF/tree/complete), Con(ZF) gives
+a model of the theory of version 3. The project in [link/](link/Link.lean) imports both developments
+and checks the whole chain as one theorem, `Link.hza_of_conZF`: **Con(ZF) implies that the ℤ-sequence
+theory has a model.**
+
 The ℤ-sequence is still constructed in the starting theory, without Foundation and with stratified
 schemata only.
 
@@ -103,6 +108,17 @@ directly from the shift.
   sets ∅, P(∅), P(P(∅)), … that injects into a. The shift makes j(m) = P(m). This contradicts parity:
   j maps the even members of this sequence to even ones.
 
+## Infinity follows from the shift
+
+The last axiom of the starting theory, that X is infinite, is redundant. `IZ.Dir.Sh.inf` in
+[InternalZ/Direct/Infinite.lean](InternalZ/Direct/Infinite.lean) proves that if some set has a shift,
+then some infinite set has one. `IZ.Dir.sh_to_hza` obtains the ℤ-sequence without that axiom.
+
+The proof uses stratified conditions only. For a finite set, consider the parity of the number of
+times that the logarithm of its size can be taken. It is the same for X, for j(X) and for the set of
+singletons of X. It is different for the power set of X. But j(X) and the power set of X have the same
+size, so X, its set of singletons and its power set cannot all be finite.
+
 ## What is and is not proved
 
 - The theorem is about models. In the ℤ-sequence theory the membership is ∈ itself. In the model that
@@ -112,9 +128,10 @@ directly from the shift.
   relation of the type of NF. It is used only to define membership between tiers with consecutive labels.
 - NF is an outcome, not a hypothesis. In every model of the ℤ-sequence theory, a tier P(a) with
   `x E y ↔ x ∈ F(y)` is a model of NF (`IZ.hza_to_nf` in [InternalZ/Acyclic.lean](InternalZ/Acyclic.lean)).
-- The consistency of the theory of version 3 itself is a hypothesis. `IZ.IsBoffaZF` in
-  [InternalZ/Direct/BoffaZF.lean](InternalZ/Direct/BoffaZF.lean) restates that theory here; the two
-  repositories are not linked by a formal proof.
+- In the main development the consistency of the theory of version 3 is a hypothesis. It is derived from
+  Con(ZF) only in `link/`, by the theorem of HANSON-PROOF. `IZ.IsBoffaZF` in
+  [InternalZ/Direct/BoffaZF.lean](InternalZ/Direct/BoffaZF.lean) restates the theory of version 3 here;
+  this repository and that of version 3 are not linked by a formal proof.
 - Infinity holds in the form "J is infinite". The axiom that some set contains ∅ and is closed under
   x ∪ {x} (axiom 7 of version 3) is not part of the ℤ-sequence theory.
 
@@ -140,6 +157,8 @@ and the full proofs of the results above.
 | `Direct/Full` | Definability without stratification |
 | `Direct/BoffaZF` | The theory of version 3; iteration, transitive sets and acyclicity in it |
 | `Direct/Source` | The set of the shift can be taken infinite; version 3's theory gives the starting theory |
+| `Direct/Size` | Sizes of finite sets and 2^m ≤ n, by type-level conditions |
+| `Direct/Infinite` | Infinity follows from the shift |
 | `AcyclicTheory` | The ℤ-sequence theory; facts on acyclicity |
 
 None of these files imports the files on NF.
@@ -147,17 +166,24 @@ None of these files imports the files on NF.
 ## Checking the direct proof
 
 ```bash
-lake build InternalZ.Direct.Source
+lake build InternalZ.Direct.Infinite
 ```
 
 ```bash
-lake env leanchecker --fresh InternalZ.Direct.Source
+lake env leanchecker --fresh InternalZ.Direct.Infinite
 ```
 
 The first command compiles the proof, the second replays it in a fresh Lean kernel. The theorems use
 only the axioms `propext`, `Classical.choice` and `Quot.sound`. Mathlib is not used. The script
 `scripts/verify.sh` and the GitHub workflow check the direct proof together with the earlier results.
 The overview of the dependency graph shows the earlier results only.
+
+The link to HANSON-PROOF is a separate project, since it needs Mathlib and Lean 4.36.0. The files of
+this repository are compiled there with that version. It is not part of `scripts/verify.sh`:
+
+```bash
+cd link && lake exe cache get && lake build && lake env lean Audit.lean
+```
 
 # Earlier results, from NF
 

@@ -43,3 +43,7 @@ import InternalZ
 #print axioms IZ.Dir.boffa_to_hza
 #print axioms IZ.Dir.zf_boffa
 #print axioms IZ.Dir.zf_to_hza
+-- Infinity follows from the shift
+#print axioms IZ.Dir.Sh.not_fin
+#print axioms IZ.Dir.Sh.inf
+#print axioms IZ.Dir.sh_to_hza

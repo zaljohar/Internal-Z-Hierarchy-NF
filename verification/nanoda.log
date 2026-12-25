@@ -31,10 +31,23 @@ theorem IZ.Dir.zf_to_hza.{u} :
   IZ.IsBoffaZF E lower j → Exists (fun (U : Type u) => Exists (fun (A : IZ.Str U) => IZ.IsHZA A)) :=
   _
 
+theorem IZ.Dir.Sh.inf.{u} :
+  forall {M : Type u} {E : M → M → Prop} {S : M → Prop} {j : M → M},
+  IZ.IsBoffa0 E S j → (forall {X β : M},
+  IZ.Dir.Sh E S j X β → Exists
+    (fun (X' : M) => Exists (fun (β' : M) => And (IZ.Dir.Sh E S j X' β') (IZ.Dir.Inf E X')))) :=
+  _
+
+theorem IZ.Dir.sh_to_hza.{u} :
+  forall {M : Type u} {E : M → M → Prop} {S : M → Prop} {j : M → M},
+  IZ.IsBoffa0 E S j → (forall {X β : M},
+  IZ.Dir.Sh E S j X β → Exists (fun (U : Type u) => Exists (fun (A : IZ.Str U) => IZ.IsHZA A))) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
-Checked 6011 declarations with no errors
+Checked 6117 declarations with no errors
