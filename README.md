@@ -118,6 +118,12 @@ directly from the shift.
 - Infinity holds in the form "J is infinite". The axiom that some set contains ∅ and is closed under
   x ∪ {x} (axiom 7 of version 3) is not part of the ℤ-sequence theory.
 
+## Paper
+
+*A Coherent Power Hierarchy Indexed by the Integers in which Every Set is Acyclic*:
+[PDF](paper/acyclic-z-hierarchy.pdf), [LaTeX](paper/acyclic-z-hierarchy.tex). It contains the axioms
+and the full proofs of the results above.
+
 ## Files of the direct proof
 
 | File | Content |
@@ -184,7 +190,7 @@ elementary for stratified formulas. This gives Separation and Replacement.
 - Foundation and the full schemata of version 3 cannot be kept: Foundation contradicts the
   two-sided chain, and `hartogs` refutes unrestricted Separation and Replacement.
 - The theorem is proved for the existence of models.
-- The paper in `paper/` describes the version without acyclicity.
+- The paper `paper/internal-z-hierarchy.tex` describes the version without acyclicity.
 
 ## The theory H_Z, without acyclicity
 

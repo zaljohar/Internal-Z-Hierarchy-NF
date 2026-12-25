@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\NF}{\mathsf{NF}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\BZF}{\mathsf{BZF}}
+\newcommand{\SB}{\mathsf{SB}}
+\newcommand{\HA}{\mathsf{HA}_{\mathbb Z}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Set}{\operatorname{Set}}
+\newcommand{\D}{\mathrel{D}}
+\newcommand{\Pw}{\mathcal P}
+\newcommand{\Po}{\mathcal P_1}
+\newcommand{\es}{\varnothing}
+\newcommand{\N}{\mathbf N}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\M}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+
+\title{A Coherent Power Hierarchy Indexed by the Integers\\ in which Every Set is Acyclic}
+\author{Zuhair Al-Johar\thanks{University of Baghdad.}}
+\date{December 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a set theory with an internal two-sided sequence of pairwise disjoint tiers $P(a)$, indexed by a chain $J$ of singletons $\ldots,a,\{a\},\{\{a\}\},\ldots$ without a least index. The tier $P(\{a\})$ consists of the nonempty subsets of $P(a)$ and of one urelement $e(a)$, and an external function $F$ carries each tier onto the next with $F(x)=F[x]$. The membership of the hierarchy is the membership of the theory, and every object is $\in$-acyclic: no $y$ belongs to every transitive set that includes $y$. Separation and Replacement hold for stratified formulas with arbitrary parameters. We prove that this theory is consistent if a stratified form of Boffa's set theory is, namely set theory without Foundation, with stratified Separation and Replacement, with all objects acyclic, and with an automorphism $j$ of the universe and a set $X$ such that $j(X)$ is equinumerous to the power set of $X$. The model is constructed directly from $\in$ and $j$. We also show that the starting theory is satisfied by every model of $\ZF$ with an automorphism $j$ and a cardinal $\kappa$ such that $j(\kappa)=2^{\kappa}$. All results have been verified in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+In \cite{asc} a coherent power hierarchy is constructed whose tiers $P(0),P(1),P(2),\ldots$ are indexed internally by the natural numbers. Each tier $P(n+1)$ consists of the nonempty subsets of $P(n)$ together with an urelement $e(n+1)$ that serves as its empty object, and an external injection $F$ of the universe satisfies $F(x)=F[x]$ on the hierarchy. The construction starts from $\ZF$ with an automorphism, in the manner of Boffa \cite{boffa}. There the hierarchy has a base tier $P(0)$.
+
+This paper removes the base tier. The indices form a set $J$ of singletons that is closed under $a\mapsto\{a\}$ and under predecessor, so the hierarchy is indexed by a copy of the integers. We require that every set be acyclic, in the following sense.
+
+\begin{definition}\label{def:acyc}
+A set $t$ is \emph{transitive} if every member of $t$ is a subset of $t$. We write $x\D y$ if $x\in t$ for every transitive set $t$ with $y\subseteq t$. An object $x$ is \emph{acyclic} if for every $y$, $y\D x$ implies $\neg\, y\D y$.
+\end{definition}
+
+Such a hierarchy refutes Foundation, since every member of $J$ has a member in $J$. It also refutes unrestricted Replacement, by a Hartogs argument \cite{z}. We therefore work with Separation and Replacement for stratified formulas.
+
+Section~\ref{sec:theories} defines three theories: $\HA$, the theory of the hierarchy just described; $\SB$, a stratified form of Boffa's set theory without Foundation; and $\BZF$, the theory from which \cite{asc} starts, which is $\ZF$ with an automorphism $j$ and a cardinal $\kappa$ with $j(\kappa)=2^\kappa$. The main results are as follows.
+
+\begin{theorem}\label{thm:main}
+If $\SB$ has a model, then $\HA$ has a model.
+\end{theorem}
+
+\begin{theorem}\label{thm:source}
+Let $(M,\in,j)$ be a model of $\BZF$. Then $(M,\in,j)$, with all objects regarded as sets, is a model of $\SB$.
+\end{theorem}
+
+\begin{corollary}
+$\Con(\BZF)\Longrightarrow\Con(\SB)\Longrightarrow\Con(\HA)$.
+\end{corollary}
+
+Theorem~\ref{thm:main} is proved in Sections~\ref{sec:prelim}--\ref{sec:hier} and Theorem~\ref{thm:source} in Section~\ref{sec:source}. We assume the consistency of $\BZF$ only as a hypothesis.
+
+The proof of Theorem~\ref{thm:main} uses only the membership and the automorphism of the given model. It takes from \cite{asc} Boffa's shift, the recoding of membership by a definable map, induction inside the model, and the use, for each object $x$, of a transitive set that includes $x$ without having it as a member. It differs in that there is no base tier, and in that $F$ is obtained directly from the shift and not from a saturated model.
+
+\section{The theories}\label{sec:theories}
+
+Ordered pairs are Kuratowski pairs. A formula in $\in,=$ is \emph{stratified} if integers can be assigned to its variables so that $x$ and $y$ receive the same integer in each subformula $x=y$, and the integer of $y$ is one more than that of $x$ in each subformula $x\in y$. Each quantifier may choose the integer of the variable that it binds.
+
+\begin{definition}[$\SB$]\label{def:sb}
+The language has $\in$, $=$, a unary predicate $\Set$ and a unary function symbol $j$. The axioms are:
+\begin{enumerate}
+\item[B1.] Extensionality for sets; every nonempty object is a set; there is an empty set $\es$.
+\item[B2.] Pairing, Union and Power Set; the objects given by these axioms and by B3 are sets.
+\item[B3.] Separation and Replacement for all stratified formulas of $\in,=$, with arbitrary parameters.
+\item[B4.] Every object is a subset of a transitive set, and every object is acyclic.
+\item[B5.] $j$ is a bijection of the universe, $x\in y\leftrightarrow j(x)\in j(y)$, and $\Set(x)\leftrightarrow\Set(j(x))$.
+\item[B6.] There are a set $X$ and a bijection of $j(X)$ onto the set of all sets $s\subseteq X$ that is given by a set of ordered pairs. Moreover $X$ is infinite in the sense that some injection of $X$ into itself, given by a set of ordered pairs, misses an element of $X$.
+\end{enumerate}
+\end{definition}
+
+Extensionality does not apply to empty objects that are not sets, so there may be many of them. Foundation is not assumed. The symbol $j$ does not occur in the schemata. Mentioning $\Set$ in them would add nothing, because $x$ is a set iff it is nonempty or equal to the parameter $\es$.
+
+\begin{definition}[$\HA$]\label{def:ha}
+The language has $\in$, $=$, constants $\es,J,P,e$ and a unary function symbol $F$. An object is a \emph{set}, $\Set(x)$, if $x=\es$ or $x$ is nonempty. The axioms are:
+\begin{enumerate}
+\item[A1.] Extensionality for sets; $\es$ has no members; Pairing, Union, Power Set.
+\item[A2.] Separation and Replacement for all stratified formulas of $\in,=$, with arbitrary parameters.
+\item[H1.] $J$ is a nonempty set of singletons, and $a\in J$ implies $\{a\}\in J$; every $a\in J$ is $\{b\}$ for some $b\in J$.
+\item[H2.] $J$ has no nonempty proper subset $C$ with $a\in C\leftrightarrow\{a\}\in C$ for all $a\in J$; and $J$ is infinite, that is, some nonempty set of subsets of $J$ has no $\subseteq$-minimal member.
+\item[H3.] $e$ is a one-to-one function on $J$, given by a set of ordered pairs. An object is not a set iff it is $e(a)$ for some $a\in J$.
+\item[H4.] $P$ is a function on $J$, given by a set of ordered pairs, whose values are sets, and for all $a\in J$
+\[
+x\in P(\{a\})\iff\bigl(x\ne\es\text{ is a set and }x\subseteq P(a)\bigr)\ \lor\ x=e(a).
+\]
+\item[H5.] The tiers $P(a)$ are pairwise disjoint and contain neither $\es$ nor a member of $J$.
+\item[H6.] $F$ maps $P(a)$ one-to-one onto $P(\{a\})$ for $a\in J$, and $F(x)=\{F(u):u\in x\}$ for $x$ in a tier, in the sense that both sides have the same members.
+\item[H7.] $F(x)=x$ if $x$ is in no tier.
+\item[H8.] Every object is acyclic.
+\item[H9.] (Transitive exclusion) If $x\in P(a)$ and $y\D x$, then $y\notin P(a)$.
+\end{enumerate}
+\end{definition}
+
+The symbol $F$ does not occur in the schemata. By H3 the objects that are not sets are exhausted by the empty objects $e(a)$ of the tiers.
+
+\begin{definition}[$\BZF$]
+$\BZF$ consists of all axioms of $\ZF$, including Foundation and including Separation and Replacement for all formulas of $\in,=$; the axiom that $j$ is a bijection of the universe with $x\in y\leftrightarrow j(x)\in j(y)$; and the axiom that $j(\kappa)=2^\kappa$ for some Scott cardinal $\kappa$, that is, there are $\kappa$ and $a\in\kappa$ such that $\kappa$ is the Scott cardinal of $a$ and $j(\kappa)$ is the Scott cardinal of the power set of $a$.
+\end{definition}
+
+The following equivalence is used for H8.
+
+\begin{lemma}\label{lem:acyc}
+Every object is acyclic if and only if for every $x$ there is a transitive set $t$ with $x\subseteq t$ and $x\notin t$.
+\end{lemma}
+\begin{proof}
+The right-hand side says that $x\D x$ for no $x$. This implies that every object is acyclic. Conversely, if $x\D x$ then $x$ is not acyclic, by the definition with $y=x$.
+\end{proof}
+
+In particular, in $\SB$ and in $\HA$ there is no universal set, and $x\notin x$ for all $x$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Fix a model $\M$ of $\SB$ until the end of Section~\ref{sec:hier}. The words ``set'', ``set-coded'' and so on refer to $\M$ unless stated otherwise. For a set $A$ let $\Pw(A)$ be the set of all sets included in $A$, and let $\Po(A)=\{\{x\}:x\in A\}$. A relation or a function is \emph{set-coded} if it is given by a set of ordered pairs of $\M$. The following facts are immediate from the axioms.
+
+\begin{lemma}\label{lem:sep}
+\begin{enumerate}
+\item If $R(a,b)$ is a stratified condition with parameters in which $a$ and $b$ have the same type, then $\{\langle a,b\rangle:a\in A,\ b\in B,\ R(a,b)\}$ is a set.
+\item If $\varphi(y)$ is a stratified condition with parameters, then $\{x\in A:\varphi(j(x))\}$ is a set.
+\item If a set-coded $f$ maps $j(A)$ into $j(B)$, then $\{\langle a,b\rangle: f(j(a))=j(b)\}$ is a set.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The pairs in question belong to $\Pw(\Pw(A\cup B))$, and the condition that defines them is stratified. (2) This set is $j^{-1}(\{y\in j(A):\varphi(y)\})$. (3) This set is $j^{-1}(f)$, restricted to $A$, since $j$ preserves ordered pairs.
+\end{proof}
+
+We often use (2) and (3) in this way: in a stratified condition a variable $v$ may be represented by $j(v)$, which is then given a type of its own. For instance, the relation $\{\langle\{u\},j(v)\rangle:\ldots\}$ can be a set although $u$ and $v$ are not related by a type-level condition.
+
+\section{The set of the shift}
+
+We say that a set $X$ \emph{has a shift} if there is a set-coded bijection of $j(X)$ onto $\Pw(X)$.
+
+\begin{lemma}\label{lem:lift}
+If $X$ has a shift, then $\Pw(X)$ and $\Po(X)$ have a shift.
+\end{lemma}
+\begin{proof}
+Let $\beta:j(X)\to\Pw(X)$ be the bijection. We have $j(\Pw(X))=\Pw(j(X))$, and $Y\mapsto\beta[Y]$ is a bijection of $\Pw(j(X))$ onto $\Pw(\Pw(X))$. Next, $j(\Po(X))=\Po(j(X))$, and every subset of $\Po(X)$ is $\Po(s)$ for exactly one $s\subseteq X$. So $\{y\}\mapsto\Po(\beta(y))$ is a bijection of $\Po(j(X))$ onto $\Pw(\Po(X))$. Both maps are type-level.
+\end{proof}
+
+\begin{lemma}\label{lem:X}
+There are a set $X$, elements $k_0\neq k_1$ of $X$ and an object $m$ such that
+\begin{enumerate}
+\item $X$ has a shift;
+\item there is an injection $X\times X\to X$, written $(x,y)\mapsto[x,y]$, whose two inverse projections are set-coded;
+\item $j(m)=m$, $m\notin X$, and $m\notin x$ for all $x\in X$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $X_1$ be a set as in B6, and let $i:X_1\to X_1$ be an injection that misses $c$. The maps $A\mapsto i[A]$ and $A\mapsto i[A]\cup\{c\}$ are injections of $\Pw(X_1)$ into itself with disjoint ranges. Put $X_0=\Po(\Po(\Pw(X_1)))$. Then $X_0$ has two set-coded injections $f,g$ into itself with disjoint ranges, by passing to singletons twice. Let $X=\Pw(X_0)$. It has a shift by Lemma~\ref{lem:lift}. The map $[x,y]=f[x]\cup g[y]$ is as required in (2): the projections $[x,y]\mapsto x$ and $[x,y]\mapsto y$ are type-level.
+
+Let $m=\{\es\}$. Then $j(m)=m$ since $j(\es)=\es$. The members of $X_0$ have the form $\{\{A\}\}$, so neither $\es$ nor $\{\es\}$ is in $X_0$. Hence $m\not\subseteq X_0$, that is, $m\notin X$; and $m\notin x$ for $x\subseteq X_0$. Finally let $k_0=\es$ and $k_1=X_0$.
+\end{proof}
+
+Fix $X,k_0,k_1,m$ and a set-coded bijection $\beta:j(X)\to\Pw(X)$. For $x\in X$ put $s(x)=\beta(j(x))$. So every set included in $X$ is $s(x)$ for exactly one $x\in X$. The condition $w\in s(x)$ is stratified as a condition on $w$ and $j(x)$, if $j(x)$ is given a type one higher than $w$. Let $x_\es$ be the element with $s(x_\es)=\es$.
+
+\section{The chain}\label{sec:chain}
+
+Put $0=[k_1,k_1]$ and $n+1=[k_0,n]$, and let $\N$ be the intersection of all subsets of $X$ that contain $0$ and are closed under $n\mapsto n+1$. This is a set, by a stratified condition. Induction holds in $\N$ for every subset of $\N$ that is a set of $\M$. The order and the parity of the elements of $\N$ are defined by type-level conditions and have the usual properties.
+
+\begin{lemma}\label{lem:theta}
+There is a bijection $\theta:\N\to\N$ such that $\theta(0)=0$, $\theta(n+1)=\theta(n)+1$ and $\{\langle\{n\},j(\theta(n))\rangle:n\in\N\}$ is a set. The map $\theta$ preserves order and parity, and $\{n:\theta(n)\in C\}$ is a set if $C\subseteq\N$ is a set.
+\end{lemma}
+\begin{proof}
+Let $\tau$ be the least set of pairs $\langle\{n\},b\rangle$ with $n\in\N$ and $b\in j(\N)$ that contains $\langle\{0\},j(0)\rangle$ and with $\langle\{n\},b\rangle$ also $\langle\{n+1\},b'\rangle$, where $b'$ is the successor of $b$ in $j(\N)$. Its definition is stratified, since $\{n\}$ and $b$ have the same type. By induction on $\N$, and on $j(\N)$, $\tau$ is a bijection of $\Po(\N)$ onto $j(\N)$. Define $\theta$ by $\tau(\{n\})=j(\theta(n))$. For a set $C\subseteq\N$ we have $\theta(n)\in C$ iff $\tau(\{n\})\in j(C)$, which is a stratified condition on $n$. So induction applies to conditions on $\theta(n)$, and $\theta$ preserves order and parity.
+\end{proof}
+
+Let $\Z$ be the set of integers over $\N$, coded in $X$ by $[k_0,n]$ for $n$ and $[k_1,n]$ for $-(n+1)$. Extend $\theta$ to $\Z$ by $\theta(-n)=-\theta(n)$, and put
+\[
+S(z)=\theta(z)+1 .
+\]
+
+\begin{lemma}\label{lem:chain}
+\begin{enumerate}
+\item $S$ is a bijection of $\Z$ that preserves order, and $\{\langle\{z\},j(S(z))\rangle:z\in\Z\}$ is a set.
+\item $S(z)\neq z$ for all $z$.
+\item If $C\subseteq\Z$ is a set and $z\in C\leftrightarrow S(z)\in C$ for all $z$, then $C=\es$ or $C=\Z$.
+\item For every $z\in\Z$ there is a set $C\subseteq\Z$ that is closed under $S^{-1}$, with $S^{-1}(z)\in C$ and $z\notin C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) follows from Lemma~\ref{lem:theta}. (2) $\theta$ preserves parity, so $S(z)$ and $z$ have different parity.
+
+(3) Replacing $C$ by its complement if necessary, assume $0\in C$. We show by induction on $n\in\N$ that all $k$ with $0\le k\le n$ are in $C$. Suppose that this holds for $n$ but $n+1\notin C$. Then $S(n+1)=\theta(n)+2\notin C$, so $\theta(n)+2>n$. Let $n=\theta(l)$ with $l\in\N$. Then $S(l)=n+1\notin C$, so $l\notin C$ and $l>n=\theta(l)$. Applying $\theta$ to $\theta(l)+1\le l$ we get $\theta(n)+1\le n$. Together, $\theta(n)=n-1$, that is, $S(n)=n$, against (2). For the negative integers, note that $-S^{-1}(-z)=\theta^{-1}(z)+1$, and apply the same argument to $\{-z:z\in C\}$ and $\theta^{-1}$.
+
+(4) Let $w=S^{-1}(z)$. By (2), $w\ne z$. If $w<z$, let $C=\{y:y\le w\}$. For $y\le w$ we have $S^{-1}(y)\le S^{-1}(w)<S^{-1}(z)=w$. If $w>z$, let $C=\{y:y\ge w\}$, which is closed under $S^{-1}$ for the same reason.
+\end{proof}
+
+\section{The new membership}\label{sec:model}
+
+For $x\in X$ and $z\in\Z$ put
+\[
+t(x,z)=[k_0,[x,z]],\qquad b(z)=[k_1,z].
+\]
+These are distinct elements of $X$ for distinct arguments. Let $B$ be the set of all of them. We call them \emph{base objects} and $z$ their \emph{label}. The objects $t(x,z)$ will be the elements of the tiers, and $b(z)$ the indices. Let $\rho$ consist of the pairs
+\[
+\langle\{t(w,z)\},j(t(x,S(z)))\rangle\ \ (z\in\Z,\ x\in X,\ w\in s(x))
+\quad\text{and}\quad
+\langle\{b(z)\},j(b(S(z)))\rangle\ \ (z\in\Z).
+\]
+This is a set by Lemma~\ref{lem:chain}(1) and the remark on $w\in s(x)$ above: both $w$ and $z$ have type one less than $j(x)$ and $j(S(z))$.
+
+\begin{definition}\label{def:eps}
+For objects $u,v$ of $\M$ let $u\mathrel\varepsilon v$ if
+\begin{enumerate}
+\item[(a)] $\langle\{u\},j(v)\rangle\in\rho$, or
+\item[(b)] $m\in v$, $u\in j(v)$ and $u\neq m$.
+\end{enumerate}
+We write $\ext(v)=\{u:u\mathrel\varepsilon v\}$.
+\end{definition}
+
+In case (a) $v\in B$, and $m\notin v$ by Lemma~\ref{lem:X}, so the two cases exclude each other. For the base objects this says
+\begin{equation}\label{eq:base}
+\ext(t(x,S(z)))=\{t(w,z):w\in s(x)\},\qquad \ext(b(S(z)))=\{b(z)\}.
+\end{equation}
+
+Define sets $D_n$, for the natural numbers $n$ of the metatheory, by $D_0=B$ and
+\[
+D_{n+1}=B\cup\{v:\ m\in v,\ j(v)\setminus\{m\}\subseteq D_n,\ j(v)\setminus\{m\}\text{ is not a nonempty }\ext(b)\text{ with }b\in B\}.
+\]
+Here $D_{n+1}$ is a set, because the $y=j(v)$ for the new $v$ are the elements of $\Pw(D_n\cup\{m\})$ that satisfy a stratified condition. We have $D_n\subseteq D_{n+1}$, by induction, and $m\notin D_n$. Let $\U=\bigcup_nD_n$, and call $v\in\U$ a \emph{set of $\U$} if $m\in v$ or $\ext(v)\neq\es$.
+
+\begin{lemma}\label{lem:code}
+\begin{enumerate}
+\item If $v\in D_{n+1}$ and $u\mathrel\varepsilon v$, then $u\in D_n$. If $v\in B$ and $u\mathrel\varepsilon v$, then $u\in B$.
+\item Two sets of $\U$ with the same extension are equal.
+\item If $Y\subseteq D_n$ is a set of $\M$, then $Y=\ext(v)$ for a unique set $v$ of $\U$, and $v\in D_{n+1}$.
+\item The objects of $\U$ that are not sets of $\U$ are exactly the $t(x_\es,z)$, $z\in\Z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) is clear from the definitions. (2) Two base objects with the same nonempty extension are equal, by \eqref{eq:base}, since $S$ is a bijection and $x$ is determined by $s(x)$. For two objects that contain $m$ the claim follows from Extensionality in $\M$. The last clause in the definition of $D_{n+1}$ excludes the mixed case. (3) If $Y$ is a nonempty $\ext(b)$ with $b\in B$, take $v=b$. Otherwise take $v=j^{-1}(Y\cup\{m\})$; then $m=j^{-1}(m)\in v$. (4) By \eqref{eq:base} the base objects with empty extension are the $t(x_\es,z)$.
+\end{proof}
+
+\section{Separation and Replacement}\label{sec:schemata}
+
+We show that $(\U,\varepsilon)$ satisfies the stratified schemata. The quantifiers of a formula range over $\U$, which is not a set of $\M$. We first bound them by levels, using permutations, and then remove $j$.
+
+A permutation $\pi$ of $\U$ is \emph{local} if for every $n$ there is $n'$ with $\pi[D_n]\cup\pi^{-1}[D_n]\subseteq D_{n'}$, and $\pi\rest D_n$ and $\pi^{-1}\rest D_n$ are set-coded. For local $\pi$ let $\pi^+(v)$ be the set of $\U$ with extension $\pi[\ext(v)]$ if $\ext(v)\ne\es$, and $\pi^+(v)=v$ otherwise. This is a local permutation. The restriction of $\pi^+$ to $D_n$ is set-coded by Lemma~\ref{lem:sep}(3), since the condition that relates $j(v)$ and $j(\pi^+(v))$ is type-level. By definition
+\[
+u\mathrel\varepsilon v\iff\pi(u)\mathrel\varepsilon\pi^+(v).
+\]
+Let $\pi_0=\pi$ and $\pi_{k+1}=(\pi_k)^+$. If $\varphi$ is stratified by an assignment $\sigma$ of natural numbers, then induction on $\varphi$ gives
+\begin{equation}\label{eq:inv}
+(\U,\varepsilon)\models\varphi(v_1,\ldots,v_l)\iff(\U,\varepsilon)\models\varphi(\pi_{\sigma(1)}(v_1),\ldots,\pi_{\sigma(l)}(v_l)).
+\end{equation}
+
+\begin{lemma}\label{lem:emb}
+For all $l$ and $r$ there is a set-coded injection of $D_l$ into $D_{r+1}\setminus D_r$.
+\end{lemma}
+\begin{proof}
+First, $D_l$ injects into $B$, by induction on $l$. Let $f:D_l\to B$ be an injection. Map $y=j(v)\in j(B)$ to $j(t(v,0))$. For $y\in j(D_{l+1})\setminus j(B)$ the set $f[y\setminus\{m\}]$ is included in $B\subseteq X$, so it is $s(x)=\beta(j(x))$ for exactly one $x\in X$, and it determines $y$; map $y$ to $j(t(x,-1))$. This is a set-coded injection of $j(D_{l+1})$ into $j(B)$, and Lemma~\ref{lem:sep}(3) applies.
+
+Next, $B$ injects into $D_{r+1}\setminus D_r$. Let $c_0=b(0)$ and let $c_{r+1}$ be the set of $\U$ with extension $\{b(0),b(-1),c_r\}$. We claim that $c_r\in D_r$ and that no $v\in D_r$ has all of $b(0),b(-1),c_r$ in its extension. For $r=0$ this holds by \eqref{eq:base}. If it holds for $r$, then $c_{r+1}\in D_{r+1}\setminus D_r$, so $c_{r+1}$ is in the extension of no object of $D_{r+1}$. Now map $x\in B$ to the set of $\U$ with extension
+\[
+\{b(0),b(-1),c_r\}\cup\{t(w,0):w\in s(x)\}.
+\]
+It is in $D_{r+1}\setminus D_r$ by the claim and it determines $s(x)$, hence $x$. The map is set-coded by Lemma~\ref{lem:sep}(3).
+\end{proof}
+
+\begin{lemma}\label{lem:mover}
+Let $r<l$. There is a local permutation $\pi$ of $\U$ that is the identity on $D_r$ and maps $D_l$ into $D_{r+1}$. For every $k$, $\pi_k$ is the identity on $D_r$ and maps $D_l$ into $D_{r+1+k}$.
+\end{lemma}
+\begin{proof}
+Let $A=D_l\setminus D_r$. By Lemma~\ref{lem:emb} there are set-coded injections $f:A\to D_{l+1}\setminus D_l$ and $g:A\to D_{r+1}\setminus D_r$. Let $\pi$ first exchange $a$ and $f(a)$, and then exchange $f(a)$ and $g(a)$, for all $a\in A$. Neither step moves an element of $D_r$, and $\pi(a)=g(a)$ for $a\in A$. The second statement follows by induction on $k$ from Lemma~\ref{lem:code}.
+\end{proof}
+
+\begin{lemma}\label{lem:star}
+Let $\varphi$ be stratified by $\sigma$, with values in the natural numbers, and let $r$ be given. There is a stratified condition $\varphi^*$ of $\M$, with parameters, in which the free variables have the types given by $\sigma$, such that for all $v_1,\ldots,v_l\in D_r$
+\[
+(\U,\varepsilon)\models\varphi(v_1,\ldots,v_l)\iff\varphi^*\bigl(j^{\sigma(1)}(v_1),\ldots,j^{\sigma(l)}(v_l)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+By induction on $\varphi$. For $u\mathrel\varepsilon v$ with $u$ of type $i$ and $v$ of type $i+1$, apply $j^i$ to Definition~\ref{def:eps}. With $u'=j^i(u)$ and $v'=j^{i+1}(v)$ we get
+\[
+u\mathrel\varepsilon v\iff\langle\{u'\},v'\rangle\in j^i(\rho)\ \lor\ (m\in v'\land u'\in v'\land u'\ne m),
+\]
+because $j(m)=m$. This is stratified with $u',v'$ of types $i$ and $i+1$. Equality and the connectives are clear.
+
+Consider $\forall x\,\psi$ with $x$ of type $k$. Let $x\in\U$, say $x\in D_l$ with $l>r$, and let $\pi$ be as in Lemma~\ref{lem:mover}. By \eqref{eq:inv}, and since $\pi_i$ fixes the elements of $D_r$, $\psi$ holds for $x$ iff it holds for $\pi_k(x)\in D_{r+1+k}$. So the quantifier may be restricted to $D_{r+1+k}$. Take $\psi^*$ for the level $r+1+k$ in place of $r$, and let $\varphi^*$ be $\forall x'\in j^k(D_{r+1+k})\;\psi^*$.
+\end{proof}
+
+\begin{proposition}\label{prop:schemata}
+$(\U,\varepsilon)$ satisfies Separation and Replacement for all stratified formulas, with arbitrary parameters.
+\end{proposition}
+\begin{proof}
+We may assume that the types are natural numbers. Let $a\in\U$, let the parameters and $a$ be in $D_r$, and let $x$ have type $k$ in $\varphi(x)$. The set $\{x\in\ext(a):\varphi(x)\}$ is
+\[
+j^{-k}\bigl(\{x'\in j^k(\ext(a)):\varphi^*(x',\ldots)\}\bigr),
+\]
+which is a set of $\M$ included in $D_r$. It is an extension by Lemma~\ref{lem:code}(3). For Replacement, let $\varphi(x,y)$ be functional on $\ext(a)$ and let $y$ have type $k$. If $x\mathrel\varepsilon a$ and $\varphi(x,y)$ with $y\in D_l$, $l>r$, let $\pi$ be as in Lemma~\ref{lem:mover}. Then $\varphi(x,\pi_k(y))$ by \eqref{eq:inv}, so $y=\pi_k(y)\in D_{r+1+k}$. All values lie in one level, and Separation applies.
+\end{proof}
+
+\section{The hierarchy}\label{sec:hier}
+
+We now verify that $(\U,\varepsilon)$ can be expanded to a model of $\HA$. In this section $\{\ldots\}$, $\langle\cdot,\cdot\rangle$, ``subset'' and ``transitive'' are understood in $(\U,\varepsilon)$ when they are applied to elements of $\U$.
+
+\emph{Ambient axioms.} Extensionality holds by Lemma~\ref{lem:code}(2). The empty set $\es_\U$ is the set of $\U$ with empty extension; it is $\{m\}$, computed in $\M$. Pairing and Union follow from Lemma~\ref{lem:code}(3), because members of an object of $D_n$ are in $D_n$. For Power Set, if $a\in D_n$, then every $v\in\U$ with $\ext(v)\subseteq\ext(a)$ is in $D_{n+1}$, and these $v$ form a set of $\M$. The schemata hold by Proposition~\ref{prop:schemata}.
+
+\emph{The objects.} By Lemma~\ref{lem:code}(3) there are sets $J$ and $T_z$, for $z\in\Z$, of $\U$ with
+\[
+\ext(J)=\{b(z):z\in\Z\},\qquad\ext(T_z)=\{t(x,z):x\in X\}.
+\]
+Put
+\[
+P(b(S(z)))=T_z,\qquad e(b(z))=t(x_\es,z),
+\]
+and let $F(t(x,z))=t(x,S(z))$ and $F(v)=v$ for all other $v\in\U$.
+
+The functions $P$ and $e$ are given by sets of ordered pairs of $\U$. For $e$ this is clear, since $b(z)\mapsto t(x_\es,z)$ is type-level. For $P$, the relation between $j(b(S(z)))$ and $j(T_z)$ is a set of $\M$: both are of type one higher than $z$. So the relation between $b(S(z))$ and $T_z$ is a set of $\M$. The passage to the pairs of $\U$, which lie two levels higher, is by a stratified condition on the images under $j^2$, as in Lemma~\ref{lem:star}.
+
+\emph{H1.} By \eqref{eq:base}, $b(S(z))=\{b(z)\}$, and $S$ is a bijection of $\Z$.
+
+\emph{H2.} If $C\subseteq J$ satisfies $a\in C\leftrightarrow\{a\}\in C$, then $\{z:b(z)\mathrel\varepsilon C\}$ is as in Lemma~\ref{lem:chain}(3). For $n\in\N$ let $J_n$ be the set of $\U$ with extension $\{b(k):k\in\N,\ k\geq n\}$. The $J_n$ form a set of $\U$ that has no minimal member. So $J$ is infinite.
+
+\emph{H3.} This is Lemma~\ref{lem:code}(4).
+
+\emph{H4.} Let $a=b(S(z))$. Then $\{a\}=b(S(S(z)))$ and $P(\{a\})=T_{S(z)}$. By \eqref{eq:base} the members $t(x,S(z))$ of this tier with $s(x)\neq\es$ are the objects with extension $\{t(w,z):w\in s(x)\}$. Since every set included in $X$ is some $s(x)$, these are all the nonempty subsets of $T_z=P(a)$. The remaining member is $t(x_\es,S(z))=e(a)$.
+
+\emph{H5.} The $t(x,z)$ are distinct for distinct $z$, and distinct from the $b(z)$ and from $\es_\U$, which contains $m$.
+
+\emph{H6 and H7.} For $a=b(S(z))$, $F$ maps $T_z$ one-to-one onto $T_{S(z)}=P(\{a\})$. Let $z=S(y)$. The members of $t(x,z)$ are the $t(w,y)$ with $w\in s(x)$, and $F$ takes them to the $t(w,z)$ with $w\in s(x)$. By \eqref{eq:base} these are the members of $t(x,S(z))=F(t(x,z))$.
+
+\emph{H8.} We use Lemma~\ref{lem:acyc}.
+
+\begin{lemma}\label{lem:trans}
+\begin{enumerate}
+\item For every $z\in\Z$ there is a transitive set $t$ of $\U$ that includes every base object with label $z$ and has none of them as a member.
+\item For every $v\in\U$ there is a transitive set $t$ of $\U$ with $v\subseteq t$ and $v\not\mathrel\varepsilon t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Let $C$ be as in Lemma~\ref{lem:chain}(4), and let $t$ be the set of $\U$ whose members are the base objects with label in $C$. By \eqref{eq:base} the members of a base object with label $y$ have label $S^{-1}(y)$. So $t$ is transitive, since $C$ is closed under $S^{-1}$. It includes the base objects with label $z$, since $S^{-1}(z)\in C$, and it contains none of them, since $z\notin C$.
+
+(2) If $v\in B$, use (1). Otherwise $v\in D_{n+1}\setminus D_n$ for some $n$. Let $t$ be the set of $\U$ with extension $D_n$. By Lemma~\ref{lem:code}(1) it is transitive and includes $v$, and $v\notin D_n$.
+\end{proof}
+
+\emph{H9.} Let $x,y$ be members of $T_z$, and let $t$ be as in Lemma~\ref{lem:trans}(1). Then $x\subseteq t$ and $y\not\mathrel\varepsilon t$, so $y\D x$ fails.
+
+This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\begin{remark}\label{rem:used}
+Of B4 the construction uses only that $x\notin x$, namely for $m\notin D_n$, and it does not use Replacement of $\M$. The acyclicity of the new structure comes from the labels and the levels, and not from the acyclicity of $\M$.
+\end{remark}
+
+\section{The starting theory}\label{sec:source}
+
+We prove Theorem~\ref{thm:source}. Let $(M,\in,j)$ be a model of $\BZF$, and work in it. The axioms B1, B2, B3 and B5 are clear.
+
+\emph{B4.} In $\ZF$ every set $x$ is a subset of a transitive set, namely of its transitive closure. By Foundation, no $y$ is a member of its own transitive closure, so $y\D y$ for no $y$.
+
+\emph{The shift.} Let $\kappa$ be the Scott cardinal of $a\in\kappa$ and let $j(\kappa)$ be the Scott cardinal of $\Pw(a)$. Then $j(a)\in j(\kappa)$, so $j(a)$ and $\Pw(a)$ are equinumerous, that is, $a$ has a shift.
+
+\emph{Infinity.} It remains to find a set that has a shift and has an injection into itself that is not onto. There are two cases.
+
+Suppose first that every $n\in\omega$ injects into $a$. For $n\in\omega$ let $\sigma_n$ be the set of all subsets of $a$ with exactly $n$ elements. The $\sigma_n$ are nonempty and pairwise distinct elements of $Q=\Pw(\Pw(a))$. The function on $Q$ that maps $\sigma_n$ to $\sigma_{n+1}$, and every other element to itself, is one-to-one and misses $\sigma_0$. By Lemma~\ref{lem:lift}, applied twice, $Q$ has a shift.
+
+\begin{lemma}\label{lem:fin}
+The other case does not occur: $a$ is not finite.
+\end{lemma}
+\begin{proof}
+Suppose that $a$ is finite. Let $V_0=\es$ and $V_{n+1}=\Pw(V_n)$ for $n\in\omega$. The $V_n$ are finite sets and $|V_n|<|V_{n+1}|$, so there is a largest $n$ with $|V_n|\leq|a|$. We have $|V_n|\le|a|<|V_{n+1}|$. Since $a$ is finite, taking power sets gives
+\[
+|V_{n+1}|\leq|\Pw(a)|<|V_{n+2}|.
+\]
+On the other hand, $j$ is an automorphism, so $j(\omega)=\omega$, $j(V_n)=V_{j(n)}$ and $j(V_{n+1})=V_{j(n)+1}$. Therefore
+\[
+|V_{j(n)}|\leq|j(a)|<|V_{j(n)+1}|.
+\]
+But $|j(a)|=|\Pw(a)|$, so $j(n)=n+1$. This is impossible, because $j$ preserves the parity of the elements of $\omega$.
+\end{proof}
+
+So B6 holds, and Theorem~\ref{thm:source} is proved.\qed
+
+\section{Remarks}
+
+\begin{remark}
+In $\HA$ the hierarchy is a hierarchy for the membership relation of the theory. In the model constructed above, this relation is interpreted by $\varepsilon$, which is defined from the membership of $\M$ and from $j$. It cannot be replaced by the membership of $\M$ in general. By Theorem~\ref{thm:source}, $\SB$ has models that satisfy Foundation, if $\BZF$ is consistent, and in such a model no set $J$ is as in H1. The situation in \cite{asc} is the same in this respect: there too the membership of the given model is recoded, in order to obtain the empty objects $e(n)$.
+\end{remark}
+
+\begin{proposition}\label{prop:nf}
+Let $\mathcal H$ be a model of $\HA$ and $a\in J$. Then $P(a)$ with the relation $x\mathrel Ey:\Leftrightarrow x\in F(y)$ is a model of $\NF$.
+\end{proposition}
+\begin{proof}
+Write $s(a)=\{a\}$. For $y\in P(a)$ the members of $F(y)\in P(s(a))$ belong to $P(a)$. An object of $P(s(a))$ is determined by its members, and $F$ is one-to-one on $P(a)$. This gives extensionality. By H6, $x\mathrel Ey$ iff $F^i(x)\in F^{i+1}(y)$ for all $i$, and $F^i$ maps $P(a)$ onto $P(s^i(a))$. So if $\varphi$ is stratified by types $\geq0$, then $\varphi$ in $(P(a),E)$ is equivalent to the formula in which each variable $v$ of type $i$ is replaced by $F^i(v)$, with range $P(s^i(a))$, and $E$ by $\in$. If $x$ has type $k$, then by stratified Separation there is a set $Y=\{F^k(x):x\in P(a),\ \varphi(x)\}\subseteq P(s^k(a))$. If $Y\ne\es$, then $Y\in P(s^{k+1}(a))$, and otherwise replace $Y$ by $e(s^k(a))$. Let $Y=F^{k+1}(y)$ with $y\in P(a)$. Then $x\mathrel Ey$ iff $F^k(x)\in Y$ iff $\varphi(x)$.
+\end{proof}
+
+\begin{remark}
+So $\NF$ is a consequence of the hierarchy and not a hypothesis. The relation $E$ of Proposition~\ref{prop:nf} is not acyclic, because $\NF$ has a universal set. In the construction, the corresponding relation on $X$ is $w\in s(x)$. It is used only through \eqref{eq:base}, that is, to define membership between objects whose labels are consecutive. The acyclicity of $\varepsilon$ on the base objects rests on Lemma~\ref{lem:chain}(4), and so on the fact that $S$ has no fixed point.
+\end{remark}
+
+\begin{remark}
+By Proposition~\ref{prop:nf}, $\Con(\HA)$ implies $\Con(\NF)$. The converse holds as well. It is proved in the formal development \cite{repo} by a construction that starts from a model of $\NF$, and it is not used here. A proof of $\Con(\NF)$ has been given by Holmes and Wilshaw \cite{hw}.
+\end{remark}
+
+\begin{remark}
+The schemata of $\HA$ cannot be extended to all formulas, by the argument mentioned in the introduction \cite{z}. The usual axiom of Infinity, that some set contains $\es$ and is closed under $x\mapsto x\cup\{x\}$, is not an axiom of $\HA$. The theory asserts instead that $J$ is infinite.
+\end{remark}
+
+\begin{remark}
+We do not know whether the second part of B6, that $X$ is infinite, follows from the other axioms of $\SB$. The proof of Lemma~\ref{lem:fin} uses recursion on $\omega$ for functions that raise types.
+\end{remark}
+
+\section{Formal verification}\label{sec:lean}
+
+Theorems~\ref{thm:main} and~\ref{thm:source} and Proposition~\ref{prop:nf} have been formalized in Lean~4, without additional libraries. The development is available at \cite{repo}, on the branch \texttt{boffa-stratified}. The proofs depend only on Lean's standard axioms (propositional extensionality, quotient soundness and choice). They have been replayed in a fresh Lean kernel. The proofs of Theorems~\ref{thm:main} and~\ref{thm:source} have also been checked by the independent checker nanoda.
+
+\begin{center}
+\begin{tabular}{ll}
+Statement & Lean name\\ \hline
+Axioms of $\SB$, $\HA$, $\BZF$ & \texttt{IsBoffa}, \texttt{IsHZA}, \texttt{IsBoffaZF}\\
+Theorem~\ref{thm:main} & \texttt{Dir.boffa\_to\_hza}\\
+Theorem~\ref{thm:source} & \texttt{Dir.zf\_boffa}\\
+From $\BZF$ to $\HA$ & \texttt{Dir.zf\_to\_hza}\\
+Lemma~\ref{lem:acyc} & \texttt{Str.acyc\_iff}\\
+Lemma~\ref{lem:chain}(3), (4) & \texttt{Dir.CS.chain}, \texttt{Dir.CS.cut}\\
+Lemma~\ref{lem:mover} & \texttt{Dir.Bas.mover}\\
+Proposition~\ref{prop:schemata} & \texttt{Dir.Bas.sepU}, \texttt{Dir.Bas.repU}\\
+Lemma~\ref{lem:trans} & \texttt{Dir.Fr.trans\_D}, \texttt{Dir.Fr.acyc}\\
+Lemma~\ref{lem:fin} & \texttt{Dir.not\_fin}\\
+Proposition~\ref{prop:nf} & \texttt{isNF\_tier}, \texttt{hza\_to\_nf}
+\end{tabular}
+\end{center}
+
+All names are in the namespace \texttt{IZ}. The results are formalized for the existence of models. The formal proof of Lemma~\ref{lem:fin} compares the sets by injections in place of cardinals, and argues by cases instead of showing $j(n)=n+1$ directly. The Scott cardinals in the formal version of $\BZF$ allow any relation in place of the comparison of ranks, as in \cite{asc}. The axioms of $\BZF$ are restated in this development; it is not formally linked to that of \cite{asc}.
+
+\section*{Declaration on the use of AI}
+The hierarchy and its axioms, the requirement that all sets be acyclic, and the choice of the starting theory were proposed by the author, who developed the surrounding ideas in conversations with ChatGPT (OpenAI). The construction of the model, the proofs, the Lean formalization and the text of this paper were drafted by Claude (Anthropic) at the author's request. The formal proofs are checked by the Lean kernel. The author takes responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{asc} Z. Al-Johar, An internally indexed coherent ascending power hierarchy and stratification as predication, manuscript with a Lean formalization, 2026. \url{https://github.com/zaljohar/coherent-internal-ascending-hierarchy/tree/version3}
+\bibitem{z} Z. Al-Johar, An internally integer-indexed coherent power hierarchy equiconsistent with New Foundations, manuscript, 2026. Included in \cite{repo}.
+\bibitem{repo} Z. Al-Johar, \emph{Internal-Z-Hierarchy-NF}, Lean formalization, 2026. \url{https://github.com/zaljohar/Internal-Z-Hierarchy-NF}
+\bibitem{boffa} M. Boffa, ZFJ and the consistency problem for NF, \emph{Jahrbuch der Kurt-G\"odel-Gesellschaft} (1988), 102--106.
+\bibitem{hw} M. R. Holmes and S. Wilshaw, NF is consistent, arXiv:1503.01406.
+\end{thebibliography}
+
+\end{document}
