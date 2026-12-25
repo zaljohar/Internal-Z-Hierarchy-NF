@@ -32,3 +32,6 @@
 'IZ.no_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IZ.no_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IZ.Sm.elem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.Dir.boffa_to_hza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.Dir.zf_boffa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.Dir.zf_to_hza' depends on axioms: [propext, Classical.choice, Quot.sound]

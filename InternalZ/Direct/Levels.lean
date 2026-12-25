@@ -9,7 +9,7 @@ universe u
 variable {M : Type u}
 
 structure Bas (E : M → M → Prop) (S : M → Prop) (j : M → M) where
-  h : IsBoffa E S j
+  h : IsBoffa0 E S j
   m : M
   m_j : j m = m
   B : M

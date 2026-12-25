@@ -13,7 +13,7 @@ abbrev PP {M : Type u} (E : M → M → Prop) (p q c a b : M) : Prop := SRel E p
 
 /-- The data taken from Boffa's shift. -/
 structure Fr {M : Type u} (E : M → M → Prop) (S : M → Prop) (j : M → M) where
-  h : IsBoffa E S j
+  h : IsBoffa0 E S j
   X : M
   β : M
   p : M

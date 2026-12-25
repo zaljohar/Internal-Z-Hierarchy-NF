@@ -39,3 +39,7 @@ import InternalZ
 #print axioms IZ.no_univ
 #print axioms IZ.no_pow
 #print axioms IZ.Sm.elem
+-- The proof from stratified Boffa set theory, without a model of NF
+#print axioms IZ.Dir.boffa_to_hza
+#print axioms IZ.Dir.zf_boffa
+#print axioms IZ.Dir.zf_to_hza

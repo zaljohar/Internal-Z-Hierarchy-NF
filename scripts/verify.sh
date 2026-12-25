@@ -30,7 +30,7 @@ second() {
   names=$(sed -n 's/^#print axioms //p' Audit.lean)
   # shellcheck disable=SC2086
   lake env "$bin/leanexport" InternalZ -- $names > "$tmp/all.export"
-  printf '{"export_file_path":"%s","use_stdin":false,"permitted_axioms":["propext","Classical.choice","Quot.sound"],"unpermitted_axiom_hard_error":true,"num_threads":2,"nat_extension":true,"string_extension":true,"pp_declars":["IZ.main","IZ.con_main","IZ.nf_interprets_hz","IZ.hzb_interprets_nf","IZ.hartogs"],"pp_to_stdout":true,"print_success_message":true}' "$tmp/all.export" > "$tmp/config.json"
+  printf '{"export_file_path":"%s","use_stdin":false,"permitted_axioms":["propext","Classical.choice","Quot.sound"],"unpermitted_axiom_hard_error":true,"num_threads":2,"nat_extension":true,"string_extension":true,"pp_declars":["IZ.main","IZ.con_main","IZ.nf_interprets_hz","IZ.hzb_interprets_nf","IZ.hartogs","IZ.Dir.boffa_to_hza","IZ.Dir.zf_to_hza"],"pp_to_stdout":true,"print_success_message":true}' "$tmp/all.export" > "$tmp/config.json"
   "$bin/nanoda_bin" "$tmp/config.json" > verification/nanoda.log 2>&1
   grep "with no errors" verification/nanoda.log
   rm -r "$tmp"

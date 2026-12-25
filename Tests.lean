@@ -72,3 +72,11 @@ example : ∃ (A : Str (_root_.Fin 3)) (x : _root_.Fin 3), ¬ A.Desc x x ∧ ¬ 
   · have := h 2 (fun x hx z hz => by simp only [A] at *; grind) (fun _ h => h)
     simp [A] at this
   · refine h 0 (fun t _ hs => hs 0 (by simp [A])) fun t _ hs => hs 0 (by simp [A])
+
+/-! The starting theory of the direct proof. -/
+/-- It excludes an object that is its own only element. -/
+example (S : Unit → Prop) (j : Unit → Unit) : ¬ IsBoffa (fun _ _ => True) S j := fun h =>
+  h.core.irrefl () trivial
+/-- The theory of version 3 yields the starting theory, with the same `∈` and `j`, and the hierarchy. -/
+example {M : Type} {E lower : M → M → Prop} {j : M → M} (h : IsBoffaZF E lower j) :
+    IsBoffa E (fun _ => True) j ∧ ∃ (U : Type) (A : Str U), IsHZA A := ⟨Dir.zf_boffa h, Dir.zf_to_hza h⟩

@@ -15,7 +15,7 @@ structure Sh (E : M → M → Prop) (S : M → Prop) (j : M → M) (X β : M) : 
   inj : ∀ y y' s, E y (j X) → E y' (j X) → SRel E β y s → SRel E β y' s → y = y'
 
 section
-variable (h : IsBoffa E S j)
+variable (h : IsBoffa0 E S j)
 include h
 theorem Sh.pw {X β Q : M} (hs : Sh E S j X β) (hQ : ∀ s, E s Q ↔ S s ∧ ∀ q, E q s → E q X) :
     ∃ β', Sh E S j Q β' := by
@@ -241,13 +241,14 @@ theorem pr_ex' {X0 f g X : M} (ht : Two E X0 f g) (hX : ∀ s, E s X ↔ S s ∧
     exact h.ext _ _ ((hX _).1 hc).1 ((hX _).1 hc').1 fun w => ⟨k h1 h2 w, k h2 h1 w⟩
 
 /-- The data of `Frame.lean` exist. -/
-theorem fr_ex : Nonempty (Fr E S j) := by
-  obtain ⟨X1, β1, b1, b2, b3, i, c, i1, i2, i3⟩ := h.shift
+theorem fr_ex {X1 β1 i c : M} (s1 : Sh E S j X1 β1) (i1 : E c X1)
+    (i2 : ∀ a, E a X1 → ∃ b, E b X1 ∧ b ≠ c ∧ SRel E i a b)
+    (i3 : ∀ a a' b b', SRel E i a b → SRel E i a' b' → (a = a' ↔ b = b')) : Nonempty (Fr E S j) := by
   obtain ⟨X2, _, hX2⟩ := pw_ex h X1
   obtain ⟨X3, _, hX3⟩ := psg_ex h X2
   obtain ⟨X0, sX0, hX0⟩ := psg_ex h X3
   obtain ⟨X, _, hX⟩ := pw_ex h X0
-  obtain ⟨_, s2⟩ := Sh.pw h ⟨b1, b2, b3⟩ hX2
+  obtain ⟨_, s2⟩ := s1.pw h hX2
   obtain ⟨_, s3⟩ := s2.sg h hX3
   obtain ⟨_, s4⟩ := s3.sg h hX0
   obtain ⟨β, s5⟩ := s4.pw h hX
@@ -285,6 +286,7 @@ end
 the acyclic theory of the integer-indexed power hierarchy.  The construction uses the membership and
 the automorphism of the given model only. -/
 theorem boffa_to_hza (h : IsBoffa E S j) : ∃ (U : Type u) (A : Str U), IsHZA A := by
-  obtain ⟨F⟩ := fr_ex h
+  obtain ⟨X, β, b1, b2, b3, i, c, i1, i2, i3⟩ := h.shift
+  obtain ⟨F⟩ := fr_ex h.core ⟨b1, b2, b3⟩ i1 i2 i3
   exact ⟨_, _, F.isHZA⟩
 end IZ.Dir

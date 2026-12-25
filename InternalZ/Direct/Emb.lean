@@ -13,7 +13,7 @@ structure Emb (E : M → M → Prop) (f A B : M) : Prop where
   iff : ∀ {a a' b b'}, SRel E f a b → SRel E f a' b' → (a = a' ↔ b = b')
 
 section
-variable {S : M → Prop} {j : M → M} (h : IsBoffa E S j)
+variable {S : M → Prop} {j : M → M} (h : IsBoffa0 E S j)
 include h
 theorem emb_of (i : Nat) {R : M → M → Prop} (hR : Def E [i, i] (fun e => R e.2.1 e.1)) {A B : M}
     (h1 : ∀ a, E a A → ∃ b, E b B ∧ R a b)
@@ -118,8 +118,6 @@ theorem pw_ex (A : M) : ∃ P, S P ∧ ∀ s, E s P ↔ S s ∧ ∀ q, E q s →
     by_cases hn : ∃ q, E q s
     · exact .inl hn
     · exact .inr (h.ext _ _ h1 he fun z => ⟨fun hz => absurd ⟨z, hz⟩ hn, fun hz => absurd hz (h0 z)⟩)
-theorem not_self (x : M) : ¬ E x x := fun hx =>
-  have : SDesc E x x := fun _ _ hs => hs _ hx
-  h.acyc x x this this
+theorem not_self (x : M) : ¬ E x x := h.irrefl x
 end
 end IZ.Dir

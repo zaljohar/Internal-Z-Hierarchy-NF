@@ -19,6 +19,18 @@ are described [below](#earlier-results-from-nf).
 
 So if the starting theory is consistent, the ℤ-sequence theory is consistent.
 
+The starting theory is in turn consistent if the theory that version 3 starts from is. That theory is
+ZF, with Foundation and with the full schemata, together with an automorphism j and a cardinal κ with
+j(κ) = 2^κ. In [InternalZ/Direct/Source.lean](InternalZ/Direct/Source.lean):
+
+| Theorem | Content |
+|---|---|
+| `IZ.Dir.zf_boffa` | Every model of the theory of version 3 is a model of the starting theory, with the same ∈ and the same j |
+| `IZ.Dir.zf_to_hza` | Every model of the theory of version 3 yields a model of the ℤ-sequence theory |
+
+The ℤ-sequence is still constructed in the starting theory, without Foundation and with stratified
+schemata only.
+
 ## The starting theory
 
 `IZ.IsBoffa` in [InternalZ/Direct/Theory.lean](InternalZ/Direct/Theory.lean), in the language
@@ -81,6 +93,16 @@ Taken from version 3 are Boffa's shift, the recoding of membership by a definabl
 the model, and the transitive sets of step 7. Version 3 obtains F from a saturated model; here F comes
 directly from the shift.
 
+## Why the starting theory is consistent relative to version 3
+
+- **Transitive sets, acyclicity.** In ZF with Foundation, every set is a subset of a transitive set,
+  and every set is acyclic.
+- **The shift.** If a ∈ κ, then j(κ) = 2^κ says that j(a) and the power set of a are equinumerous.
+- **Infinity.** If every natural number injects into a, then the set of the subsets of the power set
+  of a is infinite, and it also has a shift. Otherwise a is finite. Then let m be the largest of the
+  sets ∅, P(∅), P(P(∅)), … that injects into a. The shift makes j(m) = P(m). This contradicts parity:
+  j maps the even members of this sequence to even ones.
+
 ## What is and is not proved
 
 - The theorem is about models. In the ℤ-sequence theory the membership is ∈ itself. In the model that
@@ -90,7 +112,9 @@ directly from the shift.
   relation of the type of NF. It is used only to define membership between tiers with consecutive labels.
 - NF is an outcome, not a hypothesis. In every model of the ℤ-sequence theory, a tier P(a) with
   `x E y ↔ x ∈ F(y)` is a model of NF (`IZ.hza_to_nf` in [InternalZ/Acyclic.lean](InternalZ/Acyclic.lean)).
-- It is not proved in Lean that the starting theory is consistent relative to full Boffa-ZF.
+- The consistency of the theory of version 3 itself is a hypothesis. `IZ.IsBoffaZF` in
+  [InternalZ/Direct/BoffaZF.lean](InternalZ/Direct/BoffaZF.lean) restates that theory here; the two
+  repositories are not linked by a formal proof.
 - Infinity holds in the form "J is infinite". The axiom that some set contains ∅ and is closed under
   x ∪ {x} (axiom 7 of version 3) is not part of the ℤ-sequence theory.
 
@@ -107,6 +131,9 @@ directly from the shift.
 | `Direct/Base` | The tier objects, the indices and their membership |
 | `Direct/Hier` | J, P, e, F and all axioms of the ℤ-sequence theory |
 | `Direct/Shift` | X and its pairing function from Boffa's shift; the main theorem |
+| `Direct/Full` | Definability without stratification |
+| `Direct/BoffaZF` | The theory of version 3; iteration, transitive sets and acyclicity in it |
+| `Direct/Source` | The set of the shift can be taken infinite; version 3's theory gives the starting theory |
 | `AcyclicTheory` | The ℤ-sequence theory; facts on acyclicity |
 
 None of these files imports the files on NF.
@@ -114,17 +141,17 @@ None of these files imports the files on NF.
 ## Checking the direct proof
 
 ```bash
-lake build InternalZ.Direct.Shift
+lake build InternalZ.Direct.Source
 ```
 
 ```bash
-lake env leanchecker --fresh InternalZ.Direct.Shift
+lake env leanchecker --fresh InternalZ.Direct.Source
 ```
 
-The first command compiles the proof, the second replays it in a fresh Lean kernel. The theorem uses
+The first command compiles the proof, the second replays it in a fresh Lean kernel. The theorems use
 only the axioms `propext`, `Classical.choice` and `Quot.sound`. Mathlib is not used. The script
-`scripts/verify.sh`, the GitHub workflow and the dependency graph cover the earlier results only; they
-do not yet include the direct proof.
+`scripts/verify.sh` and the GitHub workflow check the direct proof together with the earlier results.
+The overview of the dependency graph shows the earlier results only.
 
 # Earlier results, from NF
 
@@ -252,7 +279,7 @@ parameters are elements of the hierarchy.
 bash scripts/verify.sh
 ```
 
-The script rebuilds these files, replays all declarations in a fresh Lean kernel
+The script rebuilds everything, replays all declarations in a fresh Lean kernel
 (`leanchecker --fresh`), checks all endpoints with the independent checker nanoda if the toolchain ships it, runs the semantic tests in `Tests.lean`, and checks that the
 endpoints use only `propext`, `Classical.choice` and `Quot.sound`. Logs are in `verification/`.
 There are no dependencies besides Lean itself; Mathlib is not used.

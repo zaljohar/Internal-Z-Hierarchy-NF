@@ -95,9 +95,9 @@ theorem sep_def {T : M → Prop}
 end
 
 section
-variable {S : M → Prop} {j : M → M} (h : IsBoffa E S j)
+variable {S : M → Prop} {j : M → M} (h : IsBoffa0 E S j)
 include h
-theorem _root_.IZ.IsBoffa.ne : Nonempty M := let ⟨x, _⟩ := h.empty; ⟨x⟩
+theorem _root_.IZ.IsBoffa0.ne : Nonempty M := let ⟨x, _⟩ := h.empty; ⟨x⟩
 theorem cmp (i : Nat) {p : M → Prop} (hp : Def E [i] (fun e => p e.1)) (a : M) :
     ∃ b, S b ∧ ∀ x, E x b ↔ E x a ∧ p x :=
   haveI := h.ne; sep_def h.sep i hp a
