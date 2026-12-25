@@ -1,45 +1,152 @@
-# Internally integer-indexed coherent power hierarchy, with acyclicity
+# The integer-indexed coherent power hierarchy with acyclic sets, from stratified Boffa-ZF
 
-A Lean 4 formalization of a set theory without Foundation in which a coherent power hierarchy is
-indexed by an internal two-sided chain of singletons, and **every set is acyclic**. The theory has
-a model if and only if Quine's **NF** has one. It has no universal set. It carries the internally
-indexed ascending hierarchy of
-[coherent-internal-ascending-hierarchy](https://github.com/zaljohar/coherent-internal-ascending-hierarchy/tree/version3)
-(version 3) over to the integers.
+A Lean 4 formalization. It modifies version 3 of the
+[coherent internal ascending hierarchy](https://github.com/zaljohar/coherent-internal-ascending-hierarchy/tree/version3):
+the base tier is taken out, so that the hierarchy is indexed by an internal two-sided chain J, a
+**ℤ-sequence**. Every set is ∈-acyclic. The proof starts from Boffa set theory with an automorphism
+j, with stratified Separation and Replacement and **without Foundation**.
 
-The earlier version, without acyclicity, is on the branch
-[without-acyclicity](https://github.com/zaljohar/Internal-Z-Hierarchy-NF/tree/without-acyclicity).
-Its results are also contained here, since the new proof uses them.
+**This branch, `boffa-stratified`, contains the direct proof. It does not start from a model of NF.**
+The earlier proof, which does, is on
+[main](https://github.com/zaljohar/Internal-Z-Hierarchy-NF/tree/main). Its files are still here and
+are described [below](#earlier-results-from-nf).
 
-## The acyclicity theorem
+## Main theorem
 
-Define, for a transitive set t meaning that every member of t is a subset of t:
+`IZ.Dir.boffa_to_hza` in [InternalZ/Direct/Shift.lean](InternalZ/Direct/Shift.lean):
 
-- **x D y** iff x ∈ t for every transitive set t with y ⊆ t.
-- **x is acyclic** iff for all y, y D x implies not y D y.
+> Every model of stratified Boffa set theory with j yields a model of the acyclic ℤ-sequence theory.
 
-`IZ.acyclic_iff_nf` in [InternalZ/Acyclic.lean](InternalZ/Acyclic.lean): the acyclic theory has a
-model iff NF has a model. The axioms (`IZ.IsHZA`) are:
+So if the starting theory is consistent, the ℤ-sequence theory is consistent.
+
+## The starting theory
+
+`IZ.IsBoffa` in [InternalZ/Direct/Theory.lean](InternalZ/Direct/Theory.lean), in the language
+∈, =, Set, j. Here **x D y** means that x belongs to every transitive set t with y ⊆ t.
+
+| Axiom | Content |
+|---|---|
+| Extensionality | For sets only; every nonempty object is a set. There may be many empty objects that are not sets |
+| Empty Set, Pairing, Union, Power Set | As usual |
+| Separation, Replacement | For stratified formulas of ∈, =, with arbitrary parameters; j is excluded |
+| Transitive sets | Every object is a subset of a transitive set |
+| Acyclicity | If y D x, then not y D y |
+| Automorphism | j is a bijection of the universe that preserves ∈ and Set |
+| Boffa's shift | There is a set X and a set-coded bijection from j(X) onto the power set of X |
+| Infinity | Some set-coded injection of X into itself misses a point |
+
+Foundation is not assumed. The schemata need not mention Set, since x is a set iff it is nonempty or
+equal to the parameter ∅.
+
+## The ℤ-sequence theory
+
+`IZ.IsHZA` in [InternalZ/AcyclicTheory.lean](InternalZ/AcyclicTheory.lean), with the axioms `Core` of
+[InternalZ/Theory.lean](InternalZ/Theory.lean), in the language ∈, =, ∅, J, P, e, F. The membership of
+the hierarchy is ∈ itself, the only membership of the theory. An object is a set if it is ∅ or nonempty.
 
 | Axiom | Content |
 |---|---|
 | Ambient | Extensionality for sets, Empty Set, Pairing, Union, Power Set |
 | Schemata | Separation and Replacement for all stratified formulas of ∈, =, with arbitrary parameters; F is excluded |
-| Hierarchy | H1–H7 below: J, P and e are sets, J is an infinite two-sided chain, F is the coherent external shift |
-| **Acyclicity** | Every object is acyclic |
-| **Transitive exclusion** | If x ∈ P(a) and y D x, then y ∉ P(a) |
+| Indices | J is a nonempty set of singletons, closed under a ↦ {a} and under predecessor, with no proper nonempty subset closed both ways; J is infinite |
+| Urelements | e is a one-to-one set function on J whose values are exactly the objects that are not sets |
+| Powers | P is a set function on J, and P({a}) = {nonempty subsets of P(a)} ∪ {e(a)} |
+| Disjointness | The tiers P(a) are pairwise disjoint and contain neither ∅ nor an index |
+| Shift | F maps P(a) one-to-one onto P({a}), F(x) = F[x] on the tiers, and F(x) = x outside them |
+| Acyclicity | Every object is acyclic: if y D x, then not y D y |
+| Transitive exclusion | If x ∈ P(a) and y D x, then y ∉ P(a) |
+
+F is a primitive symbol for an external function, as j is in the starting theory.
+
+## How the proof works
+
+1. **The set X.** Boffa's shift passes from a set to its power set and to its set of singletons. This
+   gives an X with a set-coded pairing function. The shift assigns to each x ∈ X, through j(x), a
+   subset s(x) of X, and every subset of X is s(x) for exactly one x.
+2. **The chain.** The natural numbers coded in X have an automorphism θ induced by j. The step of the
+   integers is S(z) = θ(z) + 1. It has no fixed point, by parity, and no set splits the chain.
+3. **The tiers.** The tier with label z consists of the objects t(x, z), x ∈ X. The members of
+   t(x, S(z)) are the t(w, z) with w ∈ s(x). The index with label S(z) is the singleton of the index
+   with label z.
+4. **The shift F.** F(t(x, z)) = t(x, S(z)), and F(v) = v for all other objects.
+5. **The other sets.** They are added in levels over the tiers. For such an object v, the members are
+   the elements of j(v) other than a fixed marker.
+6. **Separation and Replacement.** Set-coded permutations move any object into a low level and fix the
+   parameters, so quantifiers can be bounded by a level. Applying jⁱ to the variables of type i then
+   removes j from the formula, and stratified Separation in the starting model suffices.
+7. **Acyclicity.** For every object x there is a transitive set t with x ⊆ t and x ∉ t. For x in a
+   tier, t consists of tier objects and indices with other labels.
+
+Taken from version 3 are Boffa's shift, the recoding of membership by a definable map, induction inside
+the model, and the transitive sets of step 7. Version 3 obtains F from a saturated model; here F comes
+directly from the shift.
+
+## What is and is not proved
+
+- The theorem is about models. In the ℤ-sequence theory the membership is ∈ itself. In the model that
+  is constructed, the relation that interprets ∈ is defined from the ∈ and j of the starting model, as
+  in version 3. The theorem does not say that the starting model contains the sequence under its own ∈.
+- The relation of the constructed model is acyclic. With the labels z removed, "w ∈ s(x)" would be a
+  relation of the type of NF. It is used only to define membership between tiers with consecutive labels.
+- NF is an outcome, not a hypothesis. In every model of the ℤ-sequence theory, a tier P(a) with
+  `x E y ↔ x ∈ F(y)` is a model of NF (`IZ.hza_to_nf` in [InternalZ/Acyclic.lean](InternalZ/Acyclic.lean)).
+- It is not proved in Lean that the starting theory is consistent relative to full Boffa-ZF.
+- Infinity holds in the form "J is infinite". The axiom that some set contains ∅ and is closed under
+  x ∪ {x} (axiom 7 of version 3) is not part of the ℤ-sequence theory.
+
+## Files of the direct proof
+
+| File | Content |
+|---|---|
+| `Direct/Theory` | The starting theory; iterates of j |
+| `Direct/Calc`, `Direct/Emb` | Stratified definability; set-coded relations and injections |
+| `Direct/Chain` | The integers over an abstract model of the numbers; no set splits the chain |
+| `Direct/Frame` | The numbers in X and the automorphism θ |
+| `Direct/Levels` | The levels above the tiers, and permutations of the structure |
+| `Direct/Schemata` | Removal of j; stratified Separation and Replacement |
+| `Direct/Base` | The tier objects, the indices and their membership |
+| `Direct/Hier` | J, P, e, F and all axioms of the ℤ-sequence theory |
+| `Direct/Shift` | X and its pairing function from Boffa's shift; the main theorem |
+| `AcyclicTheory` | The ℤ-sequence theory; facts on acyclicity |
+
+None of these files imports the files on NF.
+
+## Checking the direct proof
+
+```bash
+lake build InternalZ.Direct.Shift
+```
+
+```bash
+lake env leanchecker --fresh InternalZ.Direct.Shift
+```
+
+The first command compiles the proof, the second replays it in a fresh Lean kernel. The theorem uses
+only the axioms `propext`, `Classical.choice` and `Quot.sound`. Mathlib is not used. The script
+`scripts/verify.sh`, the GitHub workflow and the dependency graph cover the earlier results only; they
+do not yet include the direct proof.
+
+# Earlier results, from NF
+
+The rest of this file describes the earlier development, in which the same ℤ-sequence theory is
+obtained from a model of NF. The direct proof above does not use it.
+
+## The acyclicity theorem
+
+`IZ.acyclic_iff_nf` in [InternalZ/Acyclic.lean](InternalZ/Acyclic.lean): the ℤ-sequence theory has a
+model iff NF has a model.
 
 | Theorem | Content |
 |---|---|
 | `acyclic_iff_nf` | The acyclic theory has a model iff NF has a model |
 | `no_univ`, `no_self`, `no_pow` | There is no universal set, no x ∈ x, and no set that contains all its subsets |
-| `acyc_iff` | All objects are acyclic iff each is included in a transitive set that omits it |
+| `acyc_iff` | All objects are acyclic iff each is a subset of a transitive set that does not have it as a member |
 | `acyc_iff'` | All objects are acyclic iff there are no x, y with x D y and y D x |
 | `hza_to_nf` | In every model, a tier P(a) with `x E y ↔ x ∈ F(y)` is a model of NF |
 | `Sm.isHZA_strU` | The model built from a model of NF |
 | `Sm.elem` | Stratified formulas do not distinguish the small structure from the large one |
 
-**Proof idea.** Inside a model of NF, a new membership is defined whose sets are the subsets of a
+**Idea of the proof from NF.** Inside a model of NF, a new membership is defined whose sets are the subsets of a
 definable ideal. The integer chain and its tiers, built with the step S(z) = T(z) + 1, form the
 bottom level. The model consists of the objects of finite rank over this level. Type-level
 bijections move any bounded set into a low level and fix the parameters, so the model is
@@ -47,21 +154,18 @@ elementary for stratified formulas. This gives Separation and Replacement.
 
 **Limits.**
 
-- Infinity is present only in the form "there is an infinite set", namely J. The axiom that some
-  set contains ∅ and is closed under x ∪ {x} (axiom 7 of version 3) is not part of the theory and
-  fails in this model. Whether it can be added, assuming only Con(NF), is open.
 - Foundation and the full schemata of version 3 cannot be kept: Foundation contradicts the
   two-sided chain, and `hartogs` refutes unrestricted Separation and Replacement.
 - The theorem is proved for the existence of models.
 - The paper in `paper/` describes the version without acyclicity.
 
-# The theory H_Z, without acyclicity
+## The theory H_Z, without acyclicity
 
 H_Z does not require acyclicity, and it includes Infinity in the usual form. This part accompanies
 the paper *An Internally Integer-Indexed Coherent Power Hierarchy Equiconsistent with New
 Foundations*.
 
-## Main theorem
+### Main theorem
 
 `IZ.main` in [InternalZ/Main.lean](InternalZ/Main.lean): the following are equivalent.
 
@@ -82,7 +186,7 @@ of first-order formulas with a natural deduction system, whose completeness is p
 
 No infinity assumption is made about NF. `IZ.infinity` proves it inside NF, by a parity argument.
 
-## The axioms
+### The axioms
 
 They are stated in [InternalZ/Theory.lean](InternalZ/Theory.lean), in the language
 ∈, =, ∅, J, P, e, F.
@@ -102,7 +206,7 @@ They are stated in [InternalZ/Theory.lean](InternalZ/Theory.lean), in the langua
 H_Z^- restricts A5 and A6 to formulas whose quantifiers are bounded by tiers and whose
 parameters are elements of the hierarchy.
 
-## Further results
+### Further results
 
 | Theorem | Content |
 |---|---|
@@ -116,7 +220,7 @@ parameters are elements of the hierarchy.
 | `F_restr`, `F_set_iff` | In the model, F restricted to a tier is a set, and F is a set iff the Axiom of Counting holds |
 | `tiers_equinumerous` | In the model, any two tiers are equinumerous |
 
-## Files
+### Files
 
 | File | Content |
 |---|---|
@@ -139,21 +243,21 @@ parameters are elements of the hierarchy.
 | `Interpretability` | Mutual interpretability |
 | `Small` | A type-level pair; the membership whose sets are the subsets of an ideal |
 | `Levels` | Finite ranks; elementarity for stratified formulas |
-| `Acyclic` | The acyclic theory, its model, and the acyclicity theorem |
+| `Acyclic` | The model of the acyclic theory built from NF, and the acyclicity theorem |
 | `Results` | One theorem, `IZ.results`, collecting the acyclicity theorem and the results of the paper |
 
-## Verification
+### Verification
 
 ```bash
 bash scripts/verify.sh
 ```
 
-The script rebuilds everything, replays all declarations in a fresh Lean kernel
+The script rebuilds these files, replays all declarations in a fresh Lean kernel
 (`leanchecker --fresh`), checks all endpoints with the independent checker nanoda if the toolchain ships it, runs the semantic tests in `Tests.lean`, and checks that the
 endpoints use only `propext`, `Classical.choice` and `Quot.sound`. Logs are in `verification/`.
 There are no dependencies besides Lean itself; Mathlib is not used.
 
-## Dependency graph
+### Dependency graph
 
 [site/index.html](site/index.html) is an interactive explorer of the proof, in one self-contained
 file that opens directly in a browser. It has five views.
@@ -179,7 +283,7 @@ The GitHub workflow regenerates the graph, tests it in a browser and uploads it 
 `internal-z-hierarchy-proof-graph`. From `main` it also publishes the graph at
 <https://zaljohar.github.io/Internal-Z-Hierarchy-NF/> (the Pages source must be GitHub Actions).
 
-## Scope
+### Scope
 
 All theorems and propositions of the paper are formalized. Con(NF) itself is not proved here;
 it is only used as a hypothesis. The differences between the formal proofs and the text are
