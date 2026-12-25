@@ -59,3 +59,16 @@ example : Proves NF (ex (.all (#0 ∊ #1))) := complete fun U M hM v => by
 /-- The relativization used to interpret `NF`: `x ∈ y` becomes `a ∈ J → x, y ∈ P(a) → x ∈ F(y)`. -/
 example : (#0 ∊ #1 : Fml L0).rel = (#2 ∊ HAx.J ⟹
     conj (fun n => dom #n #2) 2 ⟹ #0 ∊ HAx.F #1) := rfl
+
+/-- Acyclicity is not vacuous: a one-element structure whose element is its own singleton has an
+object that is not acyclic. -/
+example : ∃ A : Str Unit, ¬ ∀ x, A.Acyc x :=
+  ⟨⟨fun _ _ => True, (), (), (), (), id⟩, fun h => no_self h () trivial⟩
+/-- For a single object the condition `¬ x D x` is weaker than acyclicity: for `Ω = {Ω}` and
+`x = {Ω, ∅}` (here `0 = Ω`, `1 = ∅`, `2 = x`). -/
+example : ∃ (A : Str (_root_.Fin 3)) (x : _root_.Fin 3), ¬ A.Desc x x ∧ ¬ A.Acyc x := by
+  let A : Str (_root_.Fin 3) := ⟨fun a b => (a = 0 ∧ b = 0) ∨ (a ≠ 2 ∧ b = 2), 1, 1, 1, 1, id⟩
+  refine ⟨A, 2, fun h => ?_, fun h => ?_⟩
+  · have := h 2 (fun x hx z hz => by simp only [A] at *; grind) (fun _ h => h)
+    simp [A] at this
+  · refine h 0 (fun t _ hs => hs 0 (by simp [A])) fun t _ hs => hs 0 (by simp [A])

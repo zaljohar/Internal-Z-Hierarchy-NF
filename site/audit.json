@@ -1,19 +1,26 @@
 {
   "root": "IZ.results",
-  "project": 1858,
-  "theorems": 1241,
-  "total": 5389,
-  "edges": 86855,
-  "reachable": 4810,
-  "reachableTheorems": 859,
-  "statement": "Con(NF) ⇔ Con(H_ℤ) ⇔ Con(H⁻_ℤ), with the further results of the paper",
-  "conclusionLabel": "Results of the paper",
+  "project": 2179,
+  "theorems": 1447,
+  "total": 5711,
+  "edges": 93918,
+  "reachable": 5094,
+  "reachableTheorems": 1047,
+  "statement": "NF has a model ⇔ the acyclic ℤ-hierarchy has a model; with the results on H_ℤ",
+  "conclusionLabel": "Main results",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
   "proofLabels": {
+    "IZ.acyclic_iff_nf": "Acyclicity theorem",
+    "IZ.no_univ": "No universal set",
+    "IZ.Sm.isHZA_strU": "Acyclic model from NF",
+    "IZ.Sm.elem": "Stratified elementarity",
+    "IZ.Sm.mover": "Moving bounded sets",
+    "IZ.Sm.cut": "Cutting the chain",
+    "IZ.hza_to_nf": "Acyclic theory gives NF",
     "IZ.con_main": "Equiconsistency, syntactic",
     "IZ.main": "Equiconsistency, for models",
     "IZ.nf_interprets_hz": "NF interprets H_ℤ",
@@ -38,8 +45,8 @@
     "IZ.FOL.sound": "Soundness"
   },
   "statuses": {
-    "definition": 617,
-    "verified": 1241
+    "definition": 732,
+    "verified": 1447
   },
   "targets": [
     "IZ.results",
@@ -68,9 +75,23 @@
     "IZ.F_set_iff",
     "IZ.tiers_equinumerous",
     "IZ.FOL.sound",
-    "IZ.FOL.complete"
+    "IZ.FOL.complete",
+    "IZ.acyclic_iff_nf",
+    "IZ.Sm.isHZA_strU",
+    "IZ.hza_to_nf",
+    "IZ.acyc_iff'",
+    "IZ.no_univ",
+    "IZ.no_pow",
+    "IZ.Sm.elem"
   ],
   "milestones": [
+    "IZ.acyclic_iff_nf",
+    "IZ.no_univ",
+    "IZ.Sm.isHZA_strU",
+    "IZ.Sm.elem",
+    "IZ.Sm.mover",
+    "IZ.Sm.cut",
+    "IZ.hza_to_nf",
     "IZ.con_main",
     "IZ.main",
     "IZ.nf_interprets_hz",
@@ -105,6 +126,11 @@
     ],
     [
       "IZ.results",
+      "IZ.acyclic_iff_nf",
+      true
+    ],
+    [
+      "IZ.results",
       "IZ.con_main",
       true
     ],
@@ -122,6 +148,36 @@
       "IZ.results",
       "IZ.nf_interprets_hz",
       true
+    ],
+    [
+      "IZ.results",
+      "IZ.no_univ",
+      true
+    ],
+    [
+      "IZ.acyclic_iff_nf",
+      "IZ.Sm.isHZA_strU",
+      true
+    ],
+    [
+      "IZ.acyclic_iff_nf",
+      "IZ.isNF_tier",
+      false
+    ],
+    [
+      "IZ.Sm.isHZA_strU",
+      "IZ.Sm.elem",
+      false
+    ],
+    [
+      "IZ.Sm.isHZA_strU",
+      "IZ.chain",
+      false
+    ],
+    [
+      "IZ.Sm.elem",
+      "IZ.infinity",
+      false
     ],
     [
       "IZ.con_main",
@@ -220,6 +276,29 @@
   ],
   "modules": {
     "info": {
+      "InternalZ.Acyclic": {
+        "doc": "The acyclic theory: every object is acyclic, so that there is no universal set. Every model of `NF` yields a model of it.",
+        "lines": 653,
+        "theorems": 63,
+        "declarations": 92,
+        "uses": [
+          "InternalZ.Cardinals",
+          "InternalZ.Chain",
+          "InternalZ.Def",
+          "InternalZ.Interpretation",
+          "InternalZ.Levels",
+          "InternalZ.Membership",
+          "InternalZ.Pairs",
+          "InternalZ.Sets",
+          "InternalZ.Small",
+          "InternalZ.Syntax",
+          "InternalZ.Terms",
+          "InternalZ.Theory"
+        ],
+        "usedBy": [
+          "InternalZ.Results"
+        ]
+      },
       "InternalZ.Cardinals": {
         "doc": "The type-raising operation `T` on natural numbers, doubling, and order. Nothing here assumes that the universe is infinite.",
         "lines": 241,
@@ -231,11 +310,14 @@
           "InternalZ.Terms"
         ],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Chain",
           "InternalZ.Infinity",
           "InternalZ.Interpretability",
+          "InternalZ.Levels",
           "InternalZ.Model",
-          "InternalZ.Shift"
+          "InternalZ.Shift",
+          "InternalZ.Small"
         ]
       },
       "InternalZ.Chain": {
@@ -251,10 +333,13 @@
           "InternalZ.Terms"
         ],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Interpretability",
+          "InternalZ.Levels",
           "InternalZ.Membership",
           "InternalZ.Model",
-          "InternalZ.Shift"
+          "InternalZ.Shift",
+          "InternalZ.Small"
         ]
       },
       "InternalZ.Def": {
@@ -266,15 +351,18 @@
           "InternalZ.Syntax"
         ],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Cardinals",
           "InternalZ.Chain",
           "InternalZ.Hartogs",
           "InternalZ.Infinity",
           "InternalZ.Interpretability",
+          "InternalZ.Levels",
           "InternalZ.Membership",
           "InternalZ.Model",
           "InternalZ.Sets",
           "InternalZ.Shift",
+          "InternalZ.Small",
           "InternalZ.Terms",
           "InternalZ.Tiers",
           "InternalZ.Uniform"
@@ -347,10 +435,31 @@
           "InternalZ.Theory"
         ],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Interpretability",
           "InternalZ.Main",
           "InternalZ.Theories",
           "InternalZ.Tiers"
+        ]
+      },
+      "InternalZ.Levels": {
+        "doc": "The objects of finite rank over the hierarchy form an elementary substructure of the structure of `Small.lean`, for stratified formulas.",
+        "lines": 581,
+        "theorems": 70,
+        "declarations": 122,
+        "uses": [
+          "InternalZ.Cardinals",
+          "InternalZ.Chain",
+          "InternalZ.Def",
+          "InternalZ.Membership",
+          "InternalZ.Sets",
+          "InternalZ.Small",
+          "InternalZ.Syntax",
+          "InternalZ.Terms",
+          "InternalZ.Theories"
+        ],
+        "usedBy": [
+          "InternalZ.Acyclic"
         ]
       },
       "InternalZ.Logic": {
@@ -395,9 +504,12 @@
           "InternalZ.Terms"
         ],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Interpretability",
+          "InternalZ.Levels",
           "InternalZ.Model",
-          "InternalZ.Shift"
+          "InternalZ.Shift",
+          "InternalZ.Small"
         ]
       },
       "InternalZ.Model": {
@@ -431,17 +543,19 @@
           "InternalZ.Theory"
         ],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Hartogs",
           "InternalZ.Interpretability",
           "InternalZ.Tiers"
         ]
       },
       "InternalZ.Results": {
-        "doc": "The results of the paper, collected in one statement.",
-        "lines": 39,
+        "doc": "The results, collected in one statement: first the acyclic theory, then the results of the paper.",
+        "lines": 45,
         "theorems": 1,
         "declarations": 1,
         "uses": [
+          "InternalZ.Acyclic",
           "InternalZ.Hartogs",
           "InternalZ.Interpretability",
           "InternalZ.Logic",
@@ -465,14 +579,17 @@
           "InternalZ.Terms"
         ],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Cardinals",
           "InternalZ.Chain",
           "InternalZ.Infinity",
           "InternalZ.Interpretability",
+          "InternalZ.Levels",
           "InternalZ.Main",
           "InternalZ.Membership",
           "InternalZ.Model",
-          "InternalZ.Shift"
+          "InternalZ.Shift",
+          "InternalZ.Small"
         ]
       },
       "InternalZ.Shift": {
@@ -494,6 +611,24 @@
           "InternalZ.Results"
         ]
       },
+      "InternalZ.Small": {
+        "doc": "A type-level pair, and a membership on a model of `NF` whose sets are exactly the subsets of a definable ideal. There is no universal set; the integer-indexed tiers lie at the bottom.",
+        "lines": 425,
+        "theorems": 69,
+        "declarations": 91,
+        "uses": [
+          "InternalZ.Cardinals",
+          "InternalZ.Chain",
+          "InternalZ.Def",
+          "InternalZ.Membership",
+          "InternalZ.Sets",
+          "InternalZ.Terms"
+        ],
+        "usedBy": [
+          "InternalZ.Acyclic",
+          "InternalZ.Levels"
+        ]
+      },
       "InternalZ.Syntax": {
         "doc": "Formulas in `∈, =`, satisfaction, stratification, and models of `NF`.",
         "lines": 124,
@@ -501,10 +636,12 @@
         "declarations": 146,
         "uses": [],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Def",
           "InternalZ.Hartogs",
           "InternalZ.Interpretability",
           "InternalZ.Interpretation",
+          "InternalZ.Levels",
           "InternalZ.Main",
           "InternalZ.Model",
           "InternalZ.Results",
@@ -525,16 +662,19 @@
           "InternalZ.Syntax"
         ],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Cardinals",
           "InternalZ.Chain",
           "InternalZ.Infinity",
           "InternalZ.Interpretability",
+          "InternalZ.Levels",
           "InternalZ.Main",
           "InternalZ.Membership",
           "InternalZ.Model",
           "InternalZ.Results",
           "InternalZ.Sets",
-          "InternalZ.Shift"
+          "InternalZ.Shift",
+          "InternalZ.Small"
         ]
       },
       "InternalZ.Theories": {
@@ -551,18 +691,20 @@
         ],
         "usedBy": [
           "InternalZ.Interpretability",
+          "InternalZ.Levels",
           "InternalZ.Results"
         ]
       },
       "InternalZ.Theory": {
         "doc": "The theory `H_Z` (internally integer-indexed coherent power hierarchy) and its tier-bounded fragment `H_Z^-`, as classes of structures.",
-        "lines": 129,
-        "theorems": 33,
-        "declarations": 88,
+        "lines": 139,
+        "theorems": 37,
+        "declarations": 104,
         "uses": [
           "InternalZ.Syntax"
         ],
         "usedBy": [
+          "InternalZ.Acyclic",
           "InternalZ.Hartogs",
           "InternalZ.Interpretability",
           "InternalZ.Interpretation",
@@ -607,6 +749,16 @@
       }
     },
     "edges": [
+      [
+        "InternalZ.Acyclic",
+        "InternalZ.Levels",
+        122
+      ],
+      [
+        "InternalZ.Acyclic",
+        "InternalZ.Pairs",
+        6
+      ],
       [
         "InternalZ.Cardinals",
         "InternalZ.Sets",
@@ -658,6 +810,16 @@
         174
       ],
       [
+        "InternalZ.Levels",
+        "InternalZ.Small",
+        202
+      ],
+      [
+        "InternalZ.Levels",
+        "InternalZ.Theories",
+        7
+      ],
+      [
         "InternalZ.Main",
         "InternalZ.Interpretation",
         5
@@ -680,12 +842,17 @@
       [
         "InternalZ.Model",
         "InternalZ.Theory",
-        77
+        78
       ],
       [
         "InternalZ.Pairs",
         "InternalZ.Theory",
-        65
+        66
+      ],
+      [
+        "InternalZ.Results",
+        "InternalZ.Acyclic",
+        6
       ],
       [
         "InternalZ.Results",
@@ -718,6 +885,11 @@
         30
       ],
       [
+        "InternalZ.Small",
+        "InternalZ.Membership",
+        15
+      ],
+      [
         "InternalZ.Terms",
         "InternalZ.Def",
         59
@@ -735,7 +907,7 @@
       [
         "InternalZ.Theory",
         "InternalZ.Syntax",
-        70
+        82
       ],
       [
         "InternalZ.Tiers",
@@ -759,5 +931,5 @@
       ]
     ]
   },
-  "graphSha256": "4e083e9d18cd4c69f7b542f21e7a9bbc3becd699ceb02e40bf446e74d956241c"
+  "graphSha256": "9f79e7a78ab454e048b71dfacfdc20fb8a28adbb4759236675db669e60dce322"
 }

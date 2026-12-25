@@ -1,9 +1,9 @@
 {
-  "project": 1858,
-  "theorems": 1241,
-  "total": 5389,
-  "edges": 86855,
-  "reachable": 4810,
-  "reachableTheorems": 859
+  "project": 2179,
+  "theorems": 1447,
+  "total": 5711,
+  "edges": 93918,
+  "reachable": 5094,
+  "reachableTheorems": 1047
 }
 GRAPH_AUDIT_PASS

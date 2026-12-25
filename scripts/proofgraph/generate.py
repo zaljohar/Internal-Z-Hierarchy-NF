@@ -12,9 +12,16 @@ from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 ROOT = "IZ.results"
-CONCLUSION_LABEL = "Results of the paper"
-STATEMENT = "Con(NF) ⇔ Con(H_ℤ) ⇔ Con(H⁻_ℤ), with the further results of the paper"
+CONCLUSION_LABEL = "Main results"
+STATEMENT = "NF has a model ⇔ the acyclic ℤ-hierarchy has a model; with the results on H_ℤ"
 PROOF_LABELS = {"IZ." + n: label for n, label in {
+    "acyclic_iff_nf": "Acyclicity theorem",
+    "no_univ": "No universal set",
+    "Sm.isHZA_strU": "Acyclic model from NF",
+    "Sm.elem": "Stratified elementarity",
+    "Sm.mover": "Moving bounded sets",
+    "Sm.cut": "Cutting the chain",
+    "hza_to_nf": "Acyclic theory gives NF",
     "con_main": "Equiconsistency, syntactic",
     "main": "Equiconsistency, for models",
     "nf_interprets_hz": "NF interprets H_ℤ",
@@ -38,7 +45,8 @@ PROOF_LABELS = {"IZ." + n: label for n, label in {
     "FOL.model_ex": "Model existence",
     "FOL.sound": "Soundness",
 }.items()}
-OVERVIEW = ["IZ." + n for n in ("con_main", "nf_interprets_hz", "hzb_interprets_nf", "hartogs",
+OVERVIEW = ["IZ." + n for n in ("acyclic_iff_nf", "no_univ", "Sm.isHZA_strU",
+            "Sm.elem", "con_main", "nf_interprets_hz", "hzb_interprets_nf", "hartogs",
             "F_set_iff", "main", "isHZ_str", "isNF_tier", "chain", "infinity", "FOL.complete",
             "FOL.model_ex")]
 MILESTONES = list(PROOF_LABELS)

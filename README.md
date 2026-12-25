@@ -1,9 +1,65 @@
-# Internally integer-indexed coherent power hierarchy and NF
+# Internally integer-indexed coherent power hierarchy, with acyclicity
 
-A Lean 4 formalization of the equiconsistency of Quine's **NF** with the theory **H_Z** of a
-power hierarchy indexed by an internal two-sided chain of singletons, with an external
-coherent shift. It accompanies the paper *An Internally Integer-Indexed Coherent Power
-Hierarchy Equiconsistent with New Foundations*.
+A Lean 4 formalization of a set theory without Foundation in which a coherent power hierarchy is
+indexed by an internal two-sided chain of singletons, and **every set is acyclic**. The theory has
+a model if and only if Quine's **NF** has one. It has no universal set. It carries the internally
+indexed ascending hierarchy of
+[coherent-internal-ascending-hierarchy](https://github.com/zaljohar/coherent-internal-ascending-hierarchy/tree/version3)
+(version 3) over to the integers.
+
+The earlier version, without acyclicity, is on the branch
+[without-acyclicity](https://github.com/zaljohar/Internal-Z-Hierarchy-NF/tree/without-acyclicity).
+Its results are also contained here, since the new proof uses them.
+
+## The acyclicity theorem
+
+Define, for a transitive set t meaning that every member of t is a subset of t:
+
+- **x D y** iff x ∈ t for every transitive set t with y ⊆ t.
+- **x is acyclic** iff for all y, y D x implies not y D y.
+
+`IZ.acyclic_iff_nf` in [InternalZ/Acyclic.lean](InternalZ/Acyclic.lean): the acyclic theory has a
+model iff NF has a model. The axioms (`IZ.IsHZA`) are:
+
+| Axiom | Content |
+|---|---|
+| Ambient | Extensionality for sets, Empty Set, Pairing, Union, Power Set |
+| Schemata | Separation and Replacement for all stratified formulas of ∈, =, with arbitrary parameters; F is excluded |
+| Hierarchy | H1–H7 below: J, P and e are sets, J is an infinite two-sided chain, F is the coherent external shift |
+| **Acyclicity** | Every object is acyclic |
+| **Transitive exclusion** | If x ∈ P(a) and y D x, then y ∉ P(a) |
+
+| Theorem | Content |
+|---|---|
+| `acyclic_iff_nf` | The acyclic theory has a model iff NF has a model |
+| `no_univ`, `no_self`, `no_pow` | There is no universal set, no x ∈ x, and no set that contains all its subsets |
+| `acyc_iff` | All objects are acyclic iff each is included in a transitive set that omits it |
+| `acyc_iff'` | All objects are acyclic iff there are no x, y with x D y and y D x |
+| `hza_to_nf` | In every model, a tier P(a) with `x E y ↔ x ∈ F(y)` is a model of NF |
+| `Sm.isHZA_strU` | The model built from a model of NF |
+| `Sm.elem` | Stratified formulas do not distinguish the small structure from the large one |
+
+**Proof idea.** Inside a model of NF, a new membership is defined whose sets are the subsets of a
+definable ideal. The integer chain and its tiers, built with the step S(z) = T(z) + 1, form the
+bottom level. The model consists of the objects of finite rank over this level. Type-level
+bijections move any bounded set into a low level and fix the parameters, so the model is
+elementary for stratified formulas. This gives Separation and Replacement.
+
+**Limits.**
+
+- Infinity is present only in the form "there is an infinite set", namely J. The axiom that some
+  set contains ∅ and is closed under x ∪ {x} (axiom 7 of version 3) is not part of the theory and
+  fails in this model. Whether it can be added, assuming only Con(NF), is open.
+- Foundation and the full schemata of version 3 cannot be kept: Foundation contradicts the
+  two-sided chain, and `hartogs` refutes unrestricted Separation and Replacement.
+- The theorem is proved for the existence of models.
+- The paper in `paper/` describes the version without acyclicity.
+
+# The theory H_Z, without acyclicity
+
+H_Z does not require acyclicity, and it includes Infinity in the usual form. This part accompanies
+the paper *An Internally Integer-Indexed Coherent Power Hierarchy Equiconsistent with New
+Foundations*.
 
 ## Main theorem
 
@@ -81,7 +137,10 @@ parameters are elements of the hierarchy.
 | `Logic` | Natural deduction, soundness, completeness |
 | `Theories` | NF, H_Z, H_Z^- as explicit theories; equiconsistency |
 | `Interpretability` | Mutual interpretability |
-| `Results` | One theorem, `IZ.results`, collecting the results of the paper |
+| `Small` | A type-level pair; the membership whose sets are the subsets of an ideal |
+| `Levels` | Finite ranks; elementarity for stratified formulas |
+| `Acyclic` | The acyclic theory, its model, and the acyclicity theorem |
+| `Results` | One theorem, `IZ.results`, collecting the acyclicity theorem and the results of the paper |
 
 ## Verification
 
@@ -107,7 +166,7 @@ file that opens directly in a browser. It has five views.
 
 Clicking a box shows its exact Lean type, hypotheses and axioms, and the source. The data come
 from the compiled environment, not from the text of the files. The generator computes the axioms
-of every project theorem from the graph and stops if they differ from Lean's own answer. The parser
+of every project theorem from the graph and stops if they differ from a separate traversal in Lean. The parser
 and macro declarations of the project's tactics are omitted. Static versions are
 `site/overview.svg`, `site/modules.svg` and `site/foundations.svg`. To regenerate, after a build
 (needs Node and npm):

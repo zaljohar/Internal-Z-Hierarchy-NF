@@ -1,16 +1,22 @@
 /-
-The results of the paper, collected in one statement.
+The results, collected in one statement: first the acyclic theory, then the results of the paper.
 -/
 import InternalZ.Hartogs
 import InternalZ.Tiers
 import InternalZ.Shift
 import InternalZ.Interpretability
+import InternalZ.Acyclic
 namespace IZ
 open FOL
 universe u
 
-/-- **The results of the paper.** -/
+/-- **The acyclicity theorem and the results of the paper.** -/
 theorem results :
+    -- the acyclic theory (internal integer sequence, all objects acyclic) has a model iff `NF` has
+    ((∃ (U : Type u) (A : Str U), IsHZA A) ↔ ∃ (K : Type u) (E : K → K → Prop), IsNF K E) ∧
+    -- in it there is no universal set, no self-membership, and no set includes its power set
+    (∀ (U : Type u) (A : Str U), IsHZA A → (¬ ∃ V, ∀ x, A.mem x V) ∧ (∀ x, ¬ A.mem x x) ∧
+      ∀ x, ¬ ∀ z, A.Sub z x → A.mem z x) ∧
     -- `H_Z`, `H_Z^-` and `NF` are equiconsistent
     ((Con HZ ↔ Con NF) ∧ (Con HZb ↔ Con NF)) ∧
     -- `NF` interprets `H_Z`, and `H_Z^-` interprets `NF`
@@ -33,7 +39,7 @@ theorem results :
         ∃ b, A.IsSet b ∧ ∀ x, A.mem x b ↔ A.mem x q ∧ φ.sat A.mem (upd v 0 x)) ∧
     -- in the model built from `NF`, `F` is a set iff the Axiom of Counting holds
     (∀ (K : Type u) [NFM K], (∃ f, ∀ x y, (str K).App f x y ↔ y = FF x) ↔ Counting K) :=
-  ⟨con_main, nf_interprets_hz, fun _ => hzb_interprets_nf, fun _ _ => hartogs, fun _ _ => F_perm,
+  ⟨acyclic_iff_nf, fun _ _ h => ⟨no_univ h.acyc, no_self h.acyc, no_pow h.acyc⟩, con_main, nf_interprets_hz, fun _ => hzb_interprets_nf, fun _ _ => hartogs, fun _ _ => F_perm,
     fun _ _ => union_inter, fun _ _ h φ Q h1 h2 v h3 h4 _ h5 => sep_tier h φ Q h1 h2 v h3 h4 h5,
     fun _ _ => F_set_iff⟩
 end IZ

@@ -266,7 +266,7 @@ function inspect(row) {
     return;
   }
   let origin = "";
-  if(n===ROOT) origin = '<p class="summary">One theorem that collects the results: the three theories are equiconsistent and interpret each other, unrestricted schemata refute the hierarchy, and the facts about F and the tiers.</p>';
+  if(n===ROOT) origin = '<p class="summary">One theorem that collects the results: the acyclic theory has a model exactly when NF has one, and it has no universal set; the three theories without acyclicity are equiconsistent and interpret each other, unrestricted schemata refute the hierarchy, and the facts about F and the tiers.</p>';
   else if(AUDIT.proofLabels[n]) origin = `<p class="summary">${sub(AUDIT.proofLabels[n])}</p>`;
   const traceButton = n!==ROOT && mainPaths.has(n) ? `<button data-action="trace">Trace from ${e(AUDIT.conclusionLabel)}</button>`:"";
   const section = (label, count, body) => `<section class="panel"><h3>${label} <span>${count}</span></h3>${body}</section>`;

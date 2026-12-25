@@ -8,7 +8,7 @@ graph [labelloc=t,label="One shortest path from the results to each axiom",fontn
 "IZ.Def.ex" [label="IZ.Def.ex",tooltip="IZ.Def.ex",fillcolor="#d6f4e7",URL="index.html#deps/IZ.Def.ex"];
 "IZ.FF" [label="IZ.FF",tooltip="IZ.FF",fillcolor="#e5edf4",URL="index.html#deps/IZ.FF"];
 "IZ.F_set_iff" [label="F is a set iff Counting",tooltip="IZ.F_set_iff",fillcolor="#d6f4e7",URL="index.html#deps/IZ.F_set_iff"];
-"IZ.results" [label="Results of the paper",tooltip="IZ.results",fillcolor="#d6f4e7",URL="index.html#deps/IZ.results"];
+"IZ.results" [label="Main results",tooltip="IZ.results",fillcolor="#d6f4e7",URL="index.html#deps/IZ.results"];
 "Quot.sound" [label="Quot.sound",tooltip="Quot.sound",fillcolor="#e9e3fa",URL="index.html#deps/Quot.sound"];
 "funext" [label="funext",tooltip="funext",fillcolor="#d6f4e7",URL="index.html#deps/funext"];
 "propext" [label="propext",tooltip="propext",fillcolor="#e9e3fa",URL="index.html#deps/propext"];

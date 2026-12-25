@@ -76,6 +76,24 @@ private def hypotheses (type : Expr) : MetaM (Array Json) :=
 private def namesJson (names : Array Name) : Json :=
   toJson <| (names.qsort Name.lt).map Name.toString
 
+/-- All axioms that `name` depends on, by a plain traversal.  `Lean.collectAxioms` reads results
+stored per module; for a structure and its constructor, which refer to each other, these can be
+incomplete.  They are checked to be contained in the result of the traversal. -/
+private partial def visit (env : Environment) (name : Name) : StateM (NameSet × Array Name) Unit := do
+  if (← get).1.contains name then return
+  modify fun (seen, axs) => (seen.insert name, axs)
+  let some info := env.find? name | return
+  if info matches .axiomInfo _ then modify fun (seen, axs) => (seen, axs.push name)
+  info.type.getUsedConstants.forM (visit env)
+  if let some value := info.value? (allowOpaque := true) then value.getUsedConstants.forM (visit env)
+  if let .inductInfo v := info then v.ctors.forM (visit env)
+
+private def axiomsOf (env : Environment) (name : Name) : MetaM (Array Name) := do
+  let axs := ((visit env name).run ({}, #[])).2.2
+  for a in ← Lean.collectAxioms name do
+    unless axs.contains a do throwError "{name}: axiom {a} missing"
+  return axs
+
 private def emit : MetaM Unit := do
   let env ← getEnv
   let kernel := env
@@ -107,7 +125,7 @@ private def emit : MetaM Unit := do
     let line := match ← findDeclarationRanges? name with
       | some range => range.selectionRange.pos.line
       | none => 0
-    let axs ← if project then Lean.collectAxioms name else pure #[]
+    let axs ← if project && info.isTheorem then axiomsOf env name else pure #[]
     let hyps ← if project && info.isTheorem then hypotheses info.type else pure #[]
     let row := Json.mkObj [
       ("name", toJson name.toString),
