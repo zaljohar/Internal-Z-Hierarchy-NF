@@ -235,8 +235,8 @@ theorem base_iff {U : Type u} (M : Strc LH U) :
       s_Sing, s_UPair, s_App, s_FunJ, s_Finite, s_Tier, s_Hier, v_emp, v_J, v_P, v_e, v_F] at h
     obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19,
       h20, h21, h22, h23, h24, _⟩ := h
-    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19,
-      h20, h21, h22, h23, h24⟩
+    exact ⟨⟨h1, h2, h3, h4, h5, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19,
+      h20, h21, h22, h23, h24⟩, h6⟩
   · intro h p hp v
     revert p
     simp only [baseAx, List.forall_mem_cons, ext, empty, pairing, union, power, infinity, J_set, J_ne,
@@ -403,8 +403,8 @@ theorem hzb_models {U : Type u} (M : Strc LH U) : Models M HZb ↔ IsHZb (toStr 
     have B := h.toBase
     obtain ⟨t, ht, ht'⟩ : ∃ t, (toStr M).Tier t ∧ (toStr M).Hier t := by
       obtain ⟨a, ha⟩ := B.J_ne
-      obtain ⟨_, p, _, S⟩ := Seq.exists B ha
-      exact ⟨p 0, ⟨_, S.mem 0, S.tier 0⟩, hier_of B S (tier_mem B S 0)⟩
+      obtain ⟨_, p, _, S⟩ := Seq.exists B.toCore ha
+      exact ⟨p 0, ⟨_, S.mem 0, S.tier 0⟩, hier_of B.toCore S (tier_mem B.toCore S 0)⟩
     rintro p (hp | ⟨φ, Q, N, hφ, hb, hN, h0, rfl | ⟨h0', rfl⟩⟩) v
     · exact (base_iff M).2 B p hp v
     · intro hs

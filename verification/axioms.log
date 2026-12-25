@@ -25,3 +25,10 @@
 'IZ.tiers_equinumerous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IZ.FOL.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IZ.FOL.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.acyclic_iff_nf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.Sm.isHZA_strU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.hza_to_nf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.acyc_iff'' does not depend on any axioms
+'IZ.no_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.no_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IZ.Sm.elem' depends on axioms: [propext, Classical.choice, Quot.sound]

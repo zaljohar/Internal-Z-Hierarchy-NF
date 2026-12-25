@@ -31,3 +31,11 @@ import InternalZ
 -- Logic
 #print axioms IZ.FOL.sound
 #print axioms IZ.FOL.complete
+-- The acyclic theory, without a universal set
+#print axioms IZ.acyclic_iff_nf
+#print axioms IZ.Sm.isHZA_strU
+#print axioms IZ.hza_to_nf
+#print axioms IZ.acyc_iff'
+#print axioms IZ.no_univ
+#print axioms IZ.no_pow
+#print axioms IZ.Sm.elem

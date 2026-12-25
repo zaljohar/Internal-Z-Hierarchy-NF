@@ -4,3 +4,4 @@ import InternalZ.Tiers
 import InternalZ.Shift
 import InternalZ.Interpretability
 import InternalZ.Results
+import InternalZ.Acyclic

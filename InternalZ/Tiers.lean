@@ -203,8 +203,8 @@ theorem union_inter (H : IsHZ A) : ∃ T h i,
     exact B.P_disj a s p q x hp hq (hx p ((h1 p).2 tp)) (hx q ((h1 q).2 tq))
   · have ne : ∀ {r}, A.Tier r → A.NE r := by
       rintro r ⟨b, hb, hr⟩
-      obtain ⟨_, _, h0, S⟩ := Seq.exists B hb
-      rw [app_uniq B.P_fun B.ep hr (h0 ▸ S.tier 0)]; exact tier_ne B S 0
+      obtain ⟨_, _, h0, S⟩ := Seq.exists B.toCore hb
+      rw [app_uniq B.P_fun B.ep hr (h0 ▸ S.tier 0)]; exact tier_ne B.toCore S 0
     obtain ⟨x, hx⟩ := ne tp
     obtain ⟨y, hy⟩ := ne tq
     obtain ⟨z, hz, hz'⟩ := B.pairing x y
@@ -335,8 +335,8 @@ theorem inT_mem (H : A.Base) {x y a b : U} (hx : InT A x a) (hy : InT A y b) (h 
 theorem inT_tier (H : A.Base) {q b : U} (hq : A.Tier q) (h : InT A q b) :
     ∃ a, A.mem a A.J ∧ A.App A.P a q ∧ A.Sing b a := by
   obtain ⟨a, ha, hq⟩ := hq
-  obtain ⟨_, p, h0, S⟩ := Seq.exists H ha
-  obtain ⟨x, hx⟩ := tier_ne H S 0
+  obtain ⟨_, p, h0, S⟩ := Seq.exists H.toCore ha
+  obtain ⟨x, hx⟩ := tier_ne H.toCore S 0
   have e : q = p 0 := app_uniq H.P_fun H.ep hq (h0 ▸ S.tier 0)
   rw [← e] at hx
   exact ⟨a, ha, hq, inT_mem H ⟨ha, q, hq, hx⟩ h hx⟩

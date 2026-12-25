@@ -370,7 +370,7 @@ theorem hzb_interprets_nf {p : Fml L0} (hp : Proves NF p) : Proves HZb p.rel := 
   have ha : (toStr M).mem (v p.bd) (toStr M).J := ha
   obtain ⟨q, hq, _⟩ := B.P_fun.2.2 _ ha
   have hd := (sat_conj M v _ _).1 hd
-  have hnf := isNF_tier H ⟨_, ha, hq⟩
+  have hnf := isNF_tier H.toC ⟨_, ha, hq⟩
   haveI := hnf.nonempty
   obtain ⟨x0⟩ := hnf.nonempty
   have hd' : ∀ n, n < p.bd → (toStr M).mem (v n) q := fun n hn =>

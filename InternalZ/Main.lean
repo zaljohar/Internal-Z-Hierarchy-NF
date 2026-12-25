@@ -16,7 +16,7 @@ theorem hzb_to_nf {U : Type u} {A : Str U} (h : IsHZb A) :
     ∃ q, A.Tier q ∧ IsNF (Dom A q) (Col A q) := by
   obtain ⟨a, ha⟩ := h.J_ne
   obtain ⟨q, hq, _⟩ := h.P_fun.2.2 a ha
-  exact ⟨q, ⟨a, ha, hq⟩, isNF_tier h ⟨a, ha, hq⟩⟩
+  exact ⟨q, ⟨a, ha, hq⟩, isNF_tier h.toC ⟨a, ha, hq⟩⟩
 
 /-- **Main theorem.**  `H_Z` has a model iff `H_Z^-` has a model iff `NF` has a model. -/
 theorem main :

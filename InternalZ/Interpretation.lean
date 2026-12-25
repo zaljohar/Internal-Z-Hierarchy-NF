@@ -18,7 +18,7 @@ structure Seq (A : Str U) (a p : Nat → U) : Prop where
   sing : ∀ i, A.Sing (a (i+1)) (a i)
   tier : ∀ i, A.App A.P (a i) (p i)
 
-theorem Seq.exists (H : A.Base) {a0 : U} (h0 : A.mem a0 A.J) : ∃ a p, a 0 = a0 ∧ Seq A a p := by
+theorem Seq.exists (H : A.Core) {a0 : U} (h0 : A.mem a0 A.J) : ∃ a p, a 0 = a0 ∧ Seq A a p := by
   have hs : ∀ x : {x // A.mem x A.J}, ∃ y : {x // A.mem x A.J}, A.Sing y.1 x.1 := fun x => by
     obtain ⟨s, _, hs⟩ := H.pairing x.1 x.1
     have : A.Sing s x.1 := fun z => (hs z).trans (or_self_iff)
@@ -31,7 +31,7 @@ theorem Seq.exists (H : A.Base) {a0 : U} (h0 : A.mem a0 A.J) : ∃ a p, a 0 = a0
     fun i => (hs (b i)).choose_spec, fun i => (hp i).choose_spec⟩
 
 section
-variable {a p : Nat → U} (H : A.Base) (S : Seq A a p)
+variable {a p : Nat → U} (H : A.Core) (S : Seq A a p)
 include H S
 
 theorem tier_ne (i : Nat) : A.NE (p i) := by
@@ -98,7 +98,7 @@ def Dom (A : Str U) (q : U) : Type u := {x : U // A.mem x q}
 def Col (A : Str U) (q : U) (x y : Dom A q) : Prop := A.mem x.1 (A.F y.1)
 
 section
-variable {a p : Nat → U} (H : A.Base) (S : Seq A a p)
+variable {a p : Nat → U} (H : A.Core) (S : Seq A a p)
 include H S
 
 theorem col_iff (i : Nat) (x y : Dom A (p 0)) :
@@ -165,9 +165,9 @@ theorem translate (φ : Fm) : ∀ σ : Nat → Nat, φ.StratN σ → ∃ ψ : Fm
 end
 
 /-- **Every tier of a model of `H_Z^-` is a model of `NF`** under `x E y ↔ x ∈ F(y)`. -/
-theorem isNF_tier (H : IsHZb A) {q : U} (hq : A.Tier q) : IsNF (Dom A q) (Col A q) := by
+theorem isNF_tier (H : IsHZbC A) {q : U} (hq : A.Tier q) : IsNF (Dom A q) (Col A q) := by
   obtain ⟨a0, ha0, hq⟩ := hq
-  have B := H.toBase
+  have B := H.toCore
   obtain ⟨a, p, h0, S⟩ := Seq.exists B ha0
   have e : q = p 0 := by
     obtain ⟨r, _, hr⟩ := B.P_fun.2.2 a0 ha0

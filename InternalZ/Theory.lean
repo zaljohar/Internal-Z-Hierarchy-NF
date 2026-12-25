@@ -43,8 +43,8 @@ def Tier (p : U) : Prop := ∃ a, A.mem a A.J ∧ A.App A.P a p
 /-- `x` is hierarchical. -/
 def Hier (x : U) : Prop := ∃ p, A.Tier p ∧ A.mem x p
 
-/-- All axioms except Separation and Replacement. -/
-structure Base : Prop where
+/-- All axioms except Infinity (A4), Separation and Replacement. -/
+structure Core : Prop where
   -- A1 Extensionality
   ext : ∀ x y, A.IsSet x → A.IsSet y → (∀ z, A.mem z x ↔ A.mem z y) → x = y
   -- A2 Empty set
@@ -53,9 +53,6 @@ structure Base : Prop where
   pairing : ∀ x y, ∃ s, A.IsSet s ∧ A.UPair s x y
   union : ∀ x, ∃ s, A.IsSet s ∧ ∀ z, A.mem z s ↔ ∃ y, A.mem z y ∧ A.mem y x
   power : ∀ x, ∃ s, A.IsSet s ∧ ∀ z, A.mem z s ↔ A.Sub z x
-  -- A4 Infinity
-  infinity : ∃ s, A.IsSet s ∧ A.mem A.emp s ∧ ∀ x, A.mem x s →
-    ∃ y, A.IsSet y ∧ (∀ z, A.mem z y ↔ A.mem z x ∨ z = x) ∧ A.mem y s
   -- H1 Indices
   J_set : A.IsSet A.J
   J_ne : A.NE A.J
@@ -87,6 +84,12 @@ structure Base : Prop where
   -- H7 Outside identity
   F_out : ∀ x, ¬ A.Hier x → A.F x = x
 
+/-- All axioms except Separation and Replacement. -/
+structure Base : Prop extends A.Core where
+  -- A4 Infinity
+  infinity : ∃ s, A.IsSet s ∧ A.mem A.emp s ∧ ∀ x, A.mem x s →
+    ∃ y, A.IsSet y ∧ (∀ z, A.mem z y ↔ A.mem z x ∨ z = x) ∧ A.mem y s
+
 /-- The instance of Separation for `φ`, with variable `0` for the element and the
 remaining variables as parameters. -/
 def Sep (φ : Fm) (v : Nat → U) : Prop :=
@@ -114,6 +117,11 @@ structure IsHZ {U : Type u} (A : Str U) : Prop extends A.Base where
   sep : ∀ φ : Fm, φ.Stratified → ∀ v, A.Sep φ v
   rep : ∀ φ : Fm, φ.Stratified → ∀ v, A.Rep φ v
 
+/-- The fragment `H_Z^-` without the axiom of Infinity. -/
+structure IsHZbC {U : Type u} (A : Str U) : Prop extends A.Core where
+  sep : ∀ (φ : Fm) (Q : Nat → Prop), φ.Stratified → φ.TB Q → ¬ Q 0 →
+    ∀ v, (∀ n, n ≠ 0 → A.Hier (v n)) → (∀ n, Q n → A.Tier (v n)) → A.Sep φ v
+
 /-- `A` is a model of the fragment `H_Z^-`: only stratified tier-bounded formulas whose
 parameters are elements of the hierarchy. -/
 structure IsHZb {U : Type u} (A : Str U) : Prop extends A.Base where
@@ -122,6 +130,8 @@ structure IsHZb {U : Type u} (A : Str U) : Prop extends A.Base where
   rep : ∀ (φ : Fm) (Q : Nat → Prop), φ.Stratified → φ.TB Q → ¬ Q 0 → ¬ Q 1 →
     ∀ v, (∀ n, n ≠ 0 → n ≠ 1 → A.Hier (v n)) → (∀ n, Q n → A.Tier (v n)) → A.Rep φ v
 
+theorem IsHZb.toC {U : Type u} {A : Str U} (h : IsHZb A) : IsHZbC A :=
+  { h.toCore with sep := h.sep }
 theorem IsHZ.toHZb {U : Type u} {A : Str U} (h : IsHZ A) : IsHZb A :=
   { h.toBase with
     sep := fun φ _ hs _ _ v _ _ => h.sep φ hs v
