@@ -22,20 +22,26 @@ def SPair (p a b : M) : Prop :=
 def SRel (r a b : M) : Prop := ∃ p, E p r ∧ SPair E p a b
 end
 
-/-- Stratified Boffa set theory without Foundation.  `j` occurs in no schema. -/
-structure IsBoffa {M : Type u} (E : M → M → Prop) (j : M → M) : Prop where
-  ext : ∀ x y, (∀ z, E z x ↔ E z y) → x = y
-  empty : ∃ x, ∀ z, ¬ E z x
-  pairing : ∀ x y, ∃ s, ∀ z, E z s ↔ z = x ∨ z = y
-  union : ∀ x, ∃ s, ∀ z, E z s ↔ ∃ y, E z y ∧ E y x
-  power : ∀ x, ∃ s, ∀ z, E z s ↔ ∀ w, E w z → E w x
-  sep : ∀ φ : Fm, φ.Stratified → ∀ (v : Nat → M) a, ∃ b, ∀ x, E x b ↔ E x a ∧ φ.sat E (upd v 0 x)
+/-- Stratified Boffa set theory without Foundation, with a primitive predicate `S` (`Set`).
+Extensionality holds for sets only, so there may be many empty objects.  `j` occurs in no schema.
+`Set` need not be mentioned in the schemata: `x` is a set iff it is nonempty or equal to the
+parameter `∅`. -/
+structure IsBoffa {M : Type u} (E : M → M → Prop) (S : M → Prop) (j : M → M) : Prop where
+  ext : ∀ x y, S x → S y → (∀ z, E z x ↔ E z y) → x = y
+  nonempty_set : ∀ x z, E z x → S x
+  empty : ∃ x, S x ∧ ∀ z, ¬ E z x
+  pairing : ∀ x y, ∃ s, S s ∧ ∀ z, E z s ↔ z = x ∨ z = y
+  union : ∀ x, ∃ s, S s ∧ ∀ z, E z s ↔ ∃ y, E z y ∧ E y x
+  power : ∀ x, ∃ s, S s ∧ ∀ z, E z s ↔ ∀ w, E w z → E w x
+  sep : ∀ φ : Fm, φ.Stratified → ∀ (v : Nat → M) a,
+    ∃ b, S b ∧ ∀ x, E x b ↔ E x a ∧ φ.sat E (upd v 0 x)
   rep : ∀ φ : Fm, φ.Stratified → ∀ (v : Nat → M) a,
     (∀ x, E x a → ∀ y y', φ.sat E (upd (upd v 0 x) 1 y) → φ.sat E (upd (upd v 0 x) 1 y') → y = y') →
-    ∃ b, ∀ y, E y b ↔ ∃ x, E x a ∧ φ.sat E (upd (upd v 0 x) 1 y)
-  /-- Every set is a subset of a transitive set. -/
+    ∃ b, S b ∧ ∀ y, E y b ↔ ∃ x, E x a ∧ φ.sat E (upd (upd v 0 x) 1 y)
+  /-- Every object is a subset of a transitive set. -/
   cover : ∀ x, ∃ t, STrans E t ∧ ∀ z, E z x → E z t
   acyc : ∀ x y, SDesc E y x → ¬ SDesc E y y
+  j_set : ∀ x, S (j x) ↔ S x
   j_inj : ∀ x y, j x = j y → x = y
   j_surj : ∀ y, ∃ x, j x = y
   j_mem : ∀ x y, E (j x) (j y) ↔ E x y
@@ -45,7 +51,7 @@ structure IsBoffa {M : Type u} (E : M → M → Prop) (j : M → M) : Prop where
     ∀ y y', E y (j X) → E y' (j X) → (∀ q, E q X → (SRel E β q y ↔ SRel E β q y')) → y = y'
 
 namespace Boffa
-variable {M : Type u} {E : M → M → Prop} {j : M → M}
+variable {M : Type u} {E : M → M → Prop} {S : M → Prop} {j : M → M}
 
 def it (j : M → M) : Nat → M → M
   | 0, x => x
@@ -54,33 +60,33 @@ theorem it_j (n : Nat) (x : M) : it j n (j x) = j (it j n x) := by
   induction n with
   | zero => rfl
   | succ n ih => exact congrArg j ih
-theorem it_inj (h : IsBoffa E j) (n : Nat) {x y : M} (e : it j n x = it j n y) : x = y := by
+theorem it_inj (h : IsBoffa E S j) (n : Nat) {x y : M} (e : it j n x = it j n y) : x = y := by
   induction n with
   | zero => exact e
   | succ n ih => exact ih (h.j_inj _ _ e)
-theorem it_surj (h : IsBoffa E j) (n : Nat) (y : M) : ∃ x, it j n x = y := by
+theorem it_surj (h : IsBoffa E S j) (n : Nat) (y : M) : ∃ x, it j n x = y := by
   induction n generalizing y with
   | zero => exact ⟨y, rfl⟩
   | succ n ih =>
     obtain ⟨z, rfl⟩ := h.j_surj y
     obtain ⟨x, rfl⟩ := ih z
     exact ⟨x, rfl⟩
-theorem it_mem (h : IsBoffa E j) (n : Nat) (x y : M) : E (it j n x) (it j n y) ↔ E x y := by
+theorem it_mem (h : IsBoffa E S j) (n : Nat) (x y : M) : E (it j n x) (it j n y) ↔ E x y := by
   induction n with
   | zero => exact Iff.rfl
   | succ n ih => exact (h.j_mem _ _).trans ih
-theorem it_eq (h : IsBoffa E j) (n : Nat) (x y : M) : it j n x = it j n y ↔ x = y :=
+theorem it_eq (h : IsBoffa E S j) (n : Nat) (x y : M) : it j n x = it j n y ↔ x = y :=
   ⟨it_inj h n, fun e => e ▸ rfl⟩
-theorem all_it (h : IsBoffa E j) (n : Nat) {p : M → Prop} : (∀ x, p x) ↔ ∀ x, p (it j n x) :=
+theorem all_it (h : IsBoffa E S j) (n : Nat) {p : M → Prop} : (∀ x, p x) ↔ ∀ x, p (it j n x) :=
   ⟨fun H _ => H _, fun H y => by obtain ⟨x, rfl⟩ := it_surj h n y; exact H x⟩
-theorem it_pair (h : IsBoffa E j) (n : Nat) (p a b : M) :
+theorem it_pair (h : IsBoffa E S j) (n : Nat) (p a b : M) :
     SPair E (it j n p) (it j n a) (it j n b) ↔ SPair E p a b := by
   unfold SPair
   rw [all_it h n]
   refine forall_congr' fun z => ?_
   rw [it_mem h, all_it h n, all_it h n (p := fun w => E w _ ↔ _ ∨ _)]
   simp only [it_mem h, it_eq h]
-theorem it_rel (h : IsBoffa E j) (n : Nat) (r a b : M) :
+theorem it_rel (h : IsBoffa E S j) (n : Nat) (r a b : M) :
     SRel E (it j n r) (it j n a) (it j n b) ↔ SRel E r a b := by
   constructor
   · rintro ⟨p, h1, h2⟩
@@ -202,7 +208,7 @@ variable (E j) in
 /-- `x` belongs to the subset of `X` that `β` assigns to `j(y)`. -/
 def Rl (X β : M) (x y : Car E X) : Prop := SRel E β x.1 (j y.1)
 
-theorem tr_sat (h : IsBoffa E j) {X β : M} (φ : Fm) : ∀ σ ψ, φ.StratN σ → tr σ φ ψ →
+theorem tr_sat (h : IsBoffa E S j) {X β : M} (φ : Fm) : ∀ σ ψ, φ.StratN σ → tr σ φ ψ →
     ∀ (v : Nat → Car E X) (w : Nat → M), (∀ n, w (4*n) = it j (σ n) (v n).1) →
       (∀ n, w (4*n+1) = it j n X) → (∀ n, w (4*n+2) = it j n β) →
       (ψ.sat E w ↔ φ.sat (Rl E j X β) v) := by
@@ -256,7 +262,7 @@ theorem tr_sat (h : IsBoffa E j) {X β : M} (φ : Fm) : ∀ σ ψ, φ.StratN σ 
       exact (key ⟨x, (it_mem h k _ _).1 hy⟩).2 (H _)
 
 /-- The subsets of `X`, named through `j` and `β`, satisfy stratified comprehension. -/
-theorem compr (h : IsBoffa E j) : ∃ X β, IsNF (Car E X) (Rl E j X β) := by
+theorem compr (h : IsBoffa E S j) : ∃ X β, IsNF (Car E X) (Rl E j X β) := by
   obtain ⟨X, β, h1, h2⟩ := h.shift
   have mk : ∀ s, (∀ q, E q s → E q X) → ∃ y : Car E X, ∀ q : Car E X, Rl E j X β q y ↔ E q.1 s := by
     intro s hs
@@ -275,7 +281,7 @@ theorem compr (h : IsBoffa E j) : ∃ X β, IsNF (Car E X) (Rl E j X β) := by
     obtain ⟨ψ, hψ⟩ := tr_ex φ τ hs
     let w : Nat → M := fun n => if n % 4 = 1 then it j (n/4) X else if n % 4 = 2 then it j (n/4) β
       else it j (τ (n/4)) (v (n/4)).1
-    obtain ⟨b, hb⟩ := h.sep ψ ⟨ty, tr_strat φ τ ψ hψ⟩ w (it j (τ 0) X)
+    obtain ⟨b, _, hb⟩ := h.sep ψ ⟨ty, tr_strat φ τ ψ hψ⟩ w (it j (τ 0) X)
     obtain ⟨s, rfl⟩ := it_surj h (τ 0) b
     have hb' : ∀ x, E x s ↔ E x X ∧ ψ.sat E (upd w 0 (it j (τ 0) x)) := fun x => by
       rw [← it_mem h (τ 0), hb, it_mem h]
@@ -299,7 +305,7 @@ end Boffa
 
 /-- **Main theorem.**  If stratified Boffa set theory without Foundation has a model, then so has
 the acyclic theory with the internal integer-indexed sequence. -/
-theorem boffa_to_acyclic {M : Type u} {E : M → M → Prop} {j : M → M} (h : IsBoffa E j) :
+theorem boffa_to_acyclic {M : Type u} {E : M → M → Prop} {S : M → Prop} {j : M → M} (h : IsBoffa E S j) :
     ∃ (U : Type u) (A : Str U), IsHZA A := by
   obtain ⟨X, β, hn⟩ := Boffa.compr h
   exact acyclic_iff_nf.2 ⟨_, _, hn⟩
