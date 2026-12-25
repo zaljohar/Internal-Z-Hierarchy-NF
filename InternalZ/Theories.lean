@@ -311,45 +311,6 @@ theorem hz_models {U : Type u} (M : Strc LH U) : Models M HZ ↔ IsHZ (toStr M) 
     · exact (s_rep M φ v).2 (h.rep φ hφ _)
 
 /-! ### The tier-bounded fragment -/
-/-- All variables of `φ` are `< N`. -/
-def Fm.Lt (N : Nat) : Fm → Prop
-  | .mem i j => i < N ∧ j < N
-  | .eq i j => i < N ∧ j < N
-  | .fls => True
-  | .imp p q => p.Lt N ∧ q.Lt N
-  | .all i p => i < N ∧ p.Lt N
-theorem Fm.Lt.mono {N M : Nat} (h : N ≤ M) : ∀ {φ : Fm}, φ.Lt N → φ.Lt M := by
-  intro φ; induction φ with
-  | mem i j => intro h; simp only [Fm.Lt] at *; omega
-  | eq i j => intro h; simp only [Fm.Lt] at *; omega
-  | fls => exact id
-  | imp p q hp hq => exact fun h => ⟨hp h.1, hq h.2⟩
-  | all i p hp => intro h; exact ⟨by have := h.1; omega, hp h.2⟩
-theorem Fm.lt_ex (φ : Fm) : ∃ N, φ.Lt N := by
-  induction φ with
-  | mem i j => exact ⟨i+j+1, by omega, by omega⟩
-  | eq i j => exact ⟨i+j+1, by omega, by omega⟩
-  | fls => exact ⟨0, trivial⟩
-  | imp p q hp hq =>
-    obtain ⟨n, hn⟩ := hp; obtain ⟨m, hm⟩ := hq
-    exact ⟨max n m, hn.mono (Nat.le_max_left _ _), hm.mono (Nat.le_max_right _ _)⟩
-  | all i p hp =>
-    obtain ⟨n, hn⟩ := hp
-    exact ⟨max n (i+1), by omega, hn.mono (Nat.le_max_left _ _)⟩
-theorem Fm.sat_congr {U : Type u} {E : U → U → Prop} {N : Nat} (φ : Fm) : ∀ {v w : Nat → U},
-    φ.Lt N → (∀ n, n < N → v n = w n) → (φ.sat E v ↔ φ.sat E w) := by
-  induction φ with
-  | mem i j => intro v w h e; simp only [Fm.sat, e _ h.1, e _ h.2]
-  | eq i j => intro v w h e; simp only [Fm.sat, e _ h.1, e _ h.2]
-  | fls => intro _ _ _ _; exact Iff.rfl
-  | imp p q hp hq => intro v w h e; simp only [Fm.sat, hp h.1 e, hq h.2 e]
-  | all i p hp =>
-    intro v w h e
-    refine forall_congr' fun x => hp h.2 fun n hn => ?_
-    simp only [upd]; split
-    · rfl
-    · exact e n hn
-
 open Classical in
 /-- The side conditions of a schema whose first `k` variables are not parameters: every
 parameter is an element of the hierarchy, and the bounds of the quantifiers are tiers. -/
