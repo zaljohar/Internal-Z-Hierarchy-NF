@@ -70,7 +70,7 @@ Let $(M,\in,j)$ be a model of $\BZF$. Then $(M,\in,j)$, with all objects regarde
 $\Con(\BZF)\Longrightarrow\Con(\SB)\Longrightarrow\Con(\HA)$.
 \end{corollary}
 
-Theorem~\ref{thm:main} is proved in Sections~\ref{sec:prelim}--\ref{sec:hier} and Theorem~\ref{thm:source} in Section~\ref{sec:source}. We assume the consistency of $\BZF$ only as a hypothesis.
+Theorem~\ref{thm:main} is proved in Sections~\ref{sec:prelim}--\ref{sec:hier} and Theorem~\ref{thm:source} in Section~\ref{sec:source}. We assume the consistency of $\BZF$ only as a hypothesis; see Remark~\ref{rem:zff} for its relation to the consistency of $\ZF$.
 
 The proof of Theorem~\ref{thm:main} uses only the membership and the automorphism of the given model. It takes from \cite{asc} Boffa's shift, the recoding of membership by a definable map, induction inside the model, and the use, for each object $x$, of a transitive set that includes $x$ without having it as a member. It differs in that there is no base tier, and in that $F$ is obtained directly from the shift and not from a saturated model.
 
@@ -409,6 +409,16 @@ Write $s(a)=\{a\}$. For $y\in P(a)$ the members of $F(y)\in P(s(a))$ belong to $
 So $\NF$ is a consequence of the hierarchy and not a hypothesis. The relation $E$ of Proposition~\ref{prop:nf} is not acyclic, because $\NF$ has a universal set. In the construction, the corresponding relation on $X$ is $w\in s(x)$. It is used only through \eqref{eq:base}, that is, to define membership between objects whose labels are consecutive. The acyclicity of $\varepsilon$ on the base objects rests on Lemma~\ref{lem:chain}(4), and so on the fact that $S$ has no fixed point.
 \end{remark}
 
+\begin{remark}\label{rem:zff}
+The map $s(x)=\beta(j(x))$, which gives the elements of all tiers, has been used before. The theory $\ZF_F$ of \cite{zff} is $\ZF$ with an external bijection from a set $A$ onto its power set that satisfies three closure conditions, where Separation and Replacement do not mention the bijection. In \cite{zff} it is interpreted in every model of $\BZF$ by $x\mapsto h(j(x))$, where $h$ is a bijection of $j(A)$ onto the power set of $A$ in the model. This is the map $s$, with $A$ in place of $X$. There the membership of the model is kept and there is one set $A$. Here the bijection is used between every two consecutive tiers: the nonempty subsets of the tier with label $z$ are the elements, other than the empty object, of the tier with label $S(z)$, where $S$ is the map of Section~\ref{sec:chain}. In both cases the bijection is external, and the schemata do not mention it, so Cantor's theorem is not contradicted.
+
+By a theorem proved in \cite{shift}, also with a formal proof in Lean, $\Con(\ZF)$ implies the consistency of $\ZF$ with an automorphism $j$ and a Scott cardinal $\kappa$ such that $j(\kappa)=2^\kappa$, that is, $\Con(\BZF)$. Together with the results of this paper it gives
+\[
+\Con(\ZF)\Longrightarrow\Con(\BZF)\Longrightarrow\Con(\SB)\Longrightarrow\Con(\HA).
+\]
+The first implication is not used in our proofs. The two formal developments have not been linked, and the statements have been compared by reading.
+\end{remark}
+
 \begin{remark}
 By Proposition~\ref{prop:nf}, $\Con(\HA)$ implies $\Con(\NF)$. The converse holds as well. It is proved in the formal development \cite{repo} by a construction that starts from a model of $\NF$, and it is not used here. A proof of $\Con(\NF)$ has been given by Holmes and Wilshaw \cite{hw}.
 \end{remark}
@@ -452,6 +462,8 @@ The hierarchy and its axioms, the requirement that all sets be acyclic, and the 
 \bibitem{z} Z. Al-Johar, An internally integer-indexed coherent power hierarchy equiconsistent with New Foundations, manuscript, 2026. Included in \cite{repo}.
 \bibitem{repo} Z. Al-Johar, \emph{Internal-Z-Hierarchy-NF}, Lean formalization, 2026. \url{https://github.com/zaljohar/Internal-Z-Hierarchy-NF}
 \bibitem{boffa} M. Boffa, ZFJ and the consistency problem for NF, \emph{Jahrbuch der Kurt-G\"odel-Gesellschaft} (1988), 102--106.
+\bibitem{shift} \emph{A power-set shift on Scott cardinals: Boffa's question and a Lean 4 relative-consistency proof}, manuscript with a Lean formalization, 2026. \url{https://github.com/zaljohar/HANSON-PROOF}
+\bibitem{zff} \emph{From a Scott-cardinal shift to an external power-set bijection}, manuscript with a Lean formalization, 2026. \url{https://github.com/zaljohar/HANSON-PROOF/tree/zf-f-corollary}
 \bibitem{hw} M. R. Holmes and S. Wilshaw, NF is consistent, arXiv:1503.01406.
 \end{thebibliography}
 
